@@ -454,7 +454,7 @@ export const FinaleCelebration = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {choiceCards.map((choice) => {
                   const options = choice.options
-                  const selected = choice.value
+                  const selected = (picks as Record<string, string>)[choice.key]
                   const isSelected = (opt: { id: string; label: string }) =>
                     selected === opt.label
                   return (
@@ -472,7 +472,7 @@ export const FinaleCelebration = ({
                             const next = {
                               ...picks,
                               [choice.key]: opt.label,
-                            }
+                            } as Record<string, string>
                             setPicks(next)
                             saveKeepsake(next)
                           }}

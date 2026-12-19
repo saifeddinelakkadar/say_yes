@@ -243,7 +243,7 @@ const ProposalView = ({
         lang: config.lang,
         senderName: config.senderName,
         partnerName: config.partnerName,
-        preset: config.relationshipPreset,
+        relationshipPreset: config.relationshipPreset,
         customQuestion: config.customQuestion,
         customSubtitle: config.customSubtitle,
         relationshipStartDate: config.relationshipStartDate,

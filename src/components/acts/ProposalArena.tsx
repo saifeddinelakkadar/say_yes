@@ -27,6 +27,7 @@ import { playChime, playCelebrationChord } from '../../lib/soundEngine'
 import { MascotSvg } from '../MascotSvg'
 import { t } from '../../config/i18n'
 import type { LangId, MechanicsFlags } from '../../config/schema'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 interface ProposalArenaProps {
   config: {
@@ -56,6 +57,7 @@ export const ProposalArena = ({
   onToggleAudio,
   onConfirmed,
 }: ProposalArenaProps) => {
+  const reducedMotion = useReducedMotion()
   const arenaRef = useRef<HTMLDivElement>(null)
   const [bounds, setBounds] = useState<{ width: number; height: number }>(
     FALLBACK_BOUNDS,
@@ -295,22 +297,32 @@ export const ProposalArena = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 pointerEvents: 'none',
+                perspective: 600,
               }}
             >
-              <motion.button
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+              <motion.div
+                initial={{ rotateY: 0 }}
+                animate={{ rotateY: 180 }}
+                transition={
+                  reducedMotion
+                    ? { duration: 0.01 }
+                    : { duration: 0.6, ease: 'easeInOut' }
+                }
+                style={{
+                  transformStyle: 'preserve-3d',
+                  backfaceVisibility: 'hidden',
+                  WebkitBackfaceVisibility: 'hidden',
+                }}
+                className="flex items-center justify-center gap-2 px-10 py-5 rounded-2xl bg-accent text-text font-heading font-bold text-2xl shadow-[0_0_50px_rgba(212,175,55,0.6)] border border-white/40 hover:bg-accent-hover transition"
                 onClick={handleYesClick}
                 onPointerDown={handleHoldStart}
                 onPointerUp={handleHoldEnd}
                 onPointerLeave={handleHoldEnd}
                 onTouchStart={(e) => { e.preventDefault(); handleHoldStart() }}
                 onTouchEnd={(e) => { e.preventDefault(); handleHoldEnd() }}
-                className="flex items-center justify-center gap-2 px-10 py-5 rounded-2xl bg-accent text-text font-heading font-bold text-2xl shadow-[0_0_50px_rgba(212,175,55,0.6)] border border-white/40 hover:bg-accent-hover transition"
               >
                 {t(config.lang, 'arena.okayYes')}
-              </motion.button>
+              </motion.div>
             </div>
           ) : (
             <div
@@ -329,17 +341,19 @@ export const ProposalArena = ({
               <motion.button
                 whileHover={{ scale: 0.98 }}
                 whileTap={{ scale: 0.95 }}
-                animate={{ scale: noScale, rotate: noRotate }}
-                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-                onClick={handleNoClick}
-                onPointerDown={handleNoPointerDown}
-                onTouchStart={(e) => { e.preventDefault(); handleNoPointerDown() }}
-                className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 text-text border border-white/20 font-heading font-bold text-xl hover:bg-white/10 transition disabled:opacity-60"
-                disabled={state.confirmed || flipped}
-                style={{
-                  transform: `scale(${noScale}) rotate(${noRotate}deg)`,
-                }}
-              >
+                animate={{
+                    scale: noScale,
+                    rotate: noRotate,
+                    x: dodgedNo.x - state.noPosition.x,
+                    y: dodgedNo.y - state.noPosition.y,
+                  }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                  onClick={handleNoClick}
+                  onPointerDown={handleNoPointerDown}
+                  onTouchStart={(e) => { e.preventDefault(); handleNoPointerDown() }}
+                  className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 text-text border border-white/20 font-heading font-bold text-xl hover:bg-white/10 transition disabled:opacity-60"
+                  disabled={state.confirmed || flipped}
+                >
                 {noLabel}
               </motion.button>
             </div>

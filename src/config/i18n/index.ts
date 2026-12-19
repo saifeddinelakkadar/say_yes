@@ -130,6 +130,22 @@ export type TranslationKey =
   | 'language'
   | 'theme'
   | 'replay'
+  | 'creator.preview.cover'
+  | 'creator.preview.gate'
+  | 'creator.preview.timeline'
+  | 'creator.preview.warmup'
+  | 'creator.preview.captcha'
+  | 'creator.preview.arena'
+  | 'creator.preview.finale'
+  | 'creator.preview.only'
+  | 'creator.preview.split'
+  | 'creator.preview.gate'
+  | 'creator.preview.timeline'
+  | 'creator.preview.warmup'
+  | 'creator.preview.captcha'
+  | 'creator.preview.arena'
+  | 'creator.preview.only'
+  | 'creator.preview.split'
   | 'finale.box.title'
   | 'finale.box.opening'
   | 'finale.centerpiece.ring'
@@ -273,6 +289,15 @@ export const en: Translations = {
   'language': 'Language',
   'theme': 'Theme',
   'replay': 'Replay',
+  'creator.preview.cover': 'Cover',
+  'creator.preview.gate': 'Act 1: Gate',
+  'creator.preview.timeline': 'Act 2: Timeline',
+  'creator.preview.warmup': 'Act 3: Warm-up',
+  'creator.preview.captcha': 'Act 4: CAPTCHA',
+  'creator.preview.arena': 'Act 5: Arena',
+  'creator.preview.finale': 'Act 6: Finale',
+  'creator.preview.only': 'Preview only',
+  'creator.preview.split': 'Split view',
   'photo.cafe': 'Corner Café — where our first hello spilled into laughter',
   'photo.cups': 'Two warm cups, one quiet afternoon',
   'photo.paperplane': 'A folded note that traveled across town',
@@ -415,6 +440,15 @@ export const fr: Translations = {
   'language': 'Langue',
   'theme': 'Thème',
   'replay': 'Rejouer',
+  'creator.preview.cover': 'Couverture',
+  'creator.preview.gate': 'Acte 1: Sceau',
+  'creator.preview.timeline': 'Acte 2: Chronologie',
+  'creator.preview.warmup': 'Acte 3: Échauffement',
+  'creator.preview.captcha': 'Acte 4: CAPTCHA',
+  'creator.preview.arena': 'Acte 5: Arène',
+  'creator.preview.finale': 'Acte 6: Finale',
+  'creator.preview.only': 'Aperçu uniquement',
+  'creator.preview.split': 'Vue scindée',
   'photo.cafe': 'Café du Coin — où notre premier bonjour a dégénéré en rires',
   'photo.cups': 'Deux tasses chaudes, un après-midi tranquille',
   'photo.paperplane': 'Un mot plié qui a traversé la ville',
@@ -511,6 +545,15 @@ export const ar: Translations = {
   'creator.step4': 'النهاية والمشاركة',
   'creator.step5': 'مجمع التصدير',
   'creator.preview': 'معاينة',
+  'creator.preview.cover': 'الغلاف',
+  'creator.preview.gate': 'الفصل 1: السدادة',
+  'creator.preview.timeline': 'الفصل 2: المسار الزمني',
+  'creator.preview.warmup': 'الفصل 3: الإحماء',
+  'creator.preview.captcha': 'الفصل 4: اختبار القلب',
+  'creator.preview.arena': 'الفصل 5: الساحة',
+  'creator.preview.finale': 'الفصل 6: النهاية',
+  'creator.preview.only': 'معاينة فقط',
+  'creator.preview.split': 'عرض مقسم',
   'creator.edit': 'تعديل',
   'creator.sender': 'اسم المرسل',
   'creator.partner': 'اسم الشريك',

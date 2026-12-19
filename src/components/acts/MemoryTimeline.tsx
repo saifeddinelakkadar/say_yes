@@ -14,7 +14,7 @@ interface MemoryTimelineProps {
     relationshipStartDate?: string
     timelineCards: TimelineCard[]
     reasonCards: { id: string; text: string }[]
-    preset: string
+    relationshipPreset: string
     theme: string
     lang: LangId
     senderName: string
@@ -78,7 +78,7 @@ export const MemoryTimeline = ({ config, onComplete }: MemoryTimelineProps): Rea
     return () => clearInterval(id)
   }, [startDate])
 
-  const wording = getPresetWording(config.preset as PresetId, config.lang)
+  const wording = getPresetWording(config.relationshipPreset as PresetId, config.lang)
 
   const nextReason = () => {
     setFlipped(false)

@@ -1,12 +1,24 @@
-import { useState, useCallback } from 'react'
-import { Edit, Eye, Heart } from 'lucide-react'
+import {
+  useState,
+  useCallback,
+  useMemo,
+} from 'react'
+import { Edit, Eye } from 'lucide-react'
 import { t } from '../../config/i18n'
 import type { LangId, ProposalConfig } from '../../config/schema'
+import type { TranslationKey } from '../../config/i18n'
 import { StepBasics } from './StepBasics'
 import { StepStory } from './StepStory'
 import { StepPersuasion } from './StepPersuasion'
 import { StepFinale } from './StepFinale'
 import { ExportHub } from './ExportHub'
+import { LandingChooser } from '../LandingChooser'
+import { GateEnvelope } from '../acts/GateEnvelope'
+import { MemoryTimeline } from '../acts/MemoryTimeline'
+import { WarmupGames } from '../acts/WarmupGames'
+import { HeartCaptcha } from '../acts/HeartCaptcha'
+import { ProposalArena } from '../acts/ProposalArena'
+import { FinaleCelebration } from '../acts/FinaleCelebration'
 
 const STEPS = [
   { id: 'basics', labelKey: 'creator.step1' },
@@ -30,13 +42,15 @@ export const CreatorStudio = ({
   const [stepIndex, setStepIndex] = useState(0)
   const [isSplit, setIsSplit] = useState(true)
   const [previewMode, setPreviewMode] = useState<'form' | 'preview'>('form')
-
+  const [previewAct] = useState<'landing' | 'gate' | 'timeline' | 'warmup' | 'heartCaptcha' | 'proposalArena' | 'finale'>('landing')
   const step = STEPS[stepIndex]
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
 
   const update = useCallback((patch: Partial<ProposalConfig>) => {
     onConfigChange({ ...config, ...patch })
   }, [config, onConfigChange])
+
+  const previewConfig = useMemo<ProposalConfig>(() => ({ ...config }), [config])
 
   return (
     <div className="flex flex-col h-full min-h-0 relative overflow-hidden bg-bg">
@@ -51,14 +65,14 @@ export const CreatorStudio = ({
           <button
             onClick={() => setIsSplit((s) => !s)}
             className="p-2 rounded-lg bg-white/10 text-text hover:bg-white/20 transition border border-white/10"
-            title={isSplit ? 'Preview only' : 'Split view'}
+            title={isSplit ? t(lang, 'creator.preview.only') : t(lang, 'creator.preview.split')}
           >
-            {isSplit ? <Edit size={16} /> : <Eye size={16} />}
+            {isSplit ? <Eye size={16} /> : <Edit size={16} />}
           </button>
           <button
             onClick={() => setPreviewMode((p) => (p === 'form' ? 'preview' : 'form'))}
             className="p-2 rounded-lg bg-white/10 text-text hover:bg-white/20 transition border border-white/10"
-            title={previewMode === 'form' ? 'Preview' : 'Edit'}
+            title={previewMode === 'form' ? t(lang, 'creator.preview') : t(lang, 'creator.edit')}
           >
             <Eye size={16} />
           </button>
@@ -175,7 +189,9 @@ export const CreatorStudio = ({
                       <div className="text-xs text-text-muted uppercase tracking-wider mb-4">
                         Live Preview
                       </div>
-                      <PreviewPlaceholder config={config} />
+                      <div className="aspect-[390/844] bg-bg rounded-2xl border border-white/10 overflow-hidden">
+                        <LivePreview config={previewConfig} lang={lang} act={previewAct} actPreviewKey={actPreviewKey} />
+                      </div>
                     </div>
                   </div>
                 )}
@@ -196,7 +212,9 @@ export const CreatorStudio = ({
                 <div className="text-xs text-text-muted uppercase tracking-wider mb-4">
                   Live Preview
                 </div>
-                <PreviewPlaceholder config={config} />
+                <div className="w-full aspect-[390/844] bg-bg rounded-2xl border border-white/10 overflow-hidden">
+                  <LivePreview config={previewConfig} lang={lang} act={previewAct} actPreviewKey={actPreviewKey} />
+                </div>
               </div>
             </div>
           )}
@@ -206,17 +224,45 @@ export const CreatorStudio = ({
   )
 }
 
-const PreviewPlaceholder = ({ config }: { config: ProposalConfig }) => (
-  <div className="flex flex-col items-center justify-center h-full p-8">
-    <div className="w-24 h-24 rounded-full bg-accent/20 flex items-center justify-center mb-4 text-accent">
-      <Heart size={24} />
+const actPreviewKey: Record<'landing' | 'gate' | 'timeline' | 'warmup' | 'heartCaptcha' | 'proposalArena' | 'finale', TranslationKey> = {
+  landing: 'creator.preview.cover',
+  gate: 'creator.preview.gate',
+  timeline: 'creator.preview.timeline',
+  warmup: 'creator.preview.warmup',
+  heartCaptcha: 'creator.preview.captcha',
+  proposalArena: 'creator.preview.arena',
+  finale: 'creator.preview.finale',
+}
+
+const LivePreview = ({
+  config,
+  lang,
+  act,
+  actPreviewKey,
+}: {
+  config: ProposalConfig
+  lang: LangId
+  act: 'landing' | 'gate' | 'timeline' | 'warmup' | 'heartCaptcha' | 'proposalArena' | 'finale'
+  actPreviewKey: Record<'landing' | 'gate' | 'timeline' | 'warmup' | 'heartCaptcha' | 'proposalArena' | 'finale', TranslationKey>
+}) => {
+  return (
+    <div className="flex flex-col h-full w-full bg-[${config.theme === 'midnight-velvet' ? '#0b0711' : config.theme === 'ivory-blush' ? '#faf4ec' : '#f4f6f0'}] text-[${config.theme === 'midnight-velvet' ? '#f8f2e8' : '#2b1e1b'}]">
+      <h2 className="text-xs text-text-muted uppercase tracking-wider p-2 text-center">
+        {t(lang, actPreviewKey[act])}
+      </h2>
+      <div className="flex-1 flex items-center justify-center p-4">
+        <div className="w-full h-full">
+          {act === 'landing' && (
+            <LandingChooser theme={config.theme} lang={lang} onDemo={() => {}} onCreate={() => {}} onThemeChange={() => {}} onLangChange={() => {}} />
+          )}
+          {act === 'gate' && <GateEnvelope config={config} onUnlock={() => {}} audioMuted={true} onToggleAudio={() => {}} />}
+          {act === 'timeline' && <MemoryTimeline config={config} onComplete={() => {}} />}
+          {act === 'warmup' && <WarmupGames config={config} onComplete={() => {}} />}
+          {act === 'heartCaptcha' && <HeartCaptcha config={config} onComplete={() => {}} />}
+          {act === 'proposalArena' && <ProposalArena config={config} audioMuted={true} onToggleAudio={() => {}} onConfirmed={() => {}} />}
+          {act === 'finale' && <FinaleCelebration config={config} onReplay={() => {}} />}
+        </div>
+      </div>
     </div>
-    <h3 className="text-xl font-heading font-bold text-text">{config.senderName} + {config.partnerName}</h3>
-    <p className="text-text-muted text-center mt-2">
-      {config.customSubtitle || 'A lifetime of yeses starts with one word.'}
-    </p>
-    <div className="mt-8 p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-text-muted text-center">
-      Preview uses your theme: {config.theme}. Link will be generated in Export Hub.
-    </div>
-  </div>
-)
+  )
+}
