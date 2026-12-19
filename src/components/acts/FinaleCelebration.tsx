@@ -41,27 +41,27 @@ interface FinaleCelebrationProps {
   }
 
 const CONFETTI_PALETTES: Record<ThemeId, string[]> = {
-  'midnight-velvet': ['#e7c384', '#f8f2e8', '#d98ea0', '#2d1b3e'],
-  'ivory-blush': ['#b55d69', '#c9a66b', '#faf4ec', '#2b1e1b'],
-  'sage-cream': ['#be954f', '#5f8264', '#f4f6f0', '#1a2b22'],
+  'cinema-vermilion': ['#e7c384', '#f8f2e8', '#d98ea0', '#2d1b3e'],
+  'mineral-slate': ['#b55d69', '#c9a66b', '#faf4ec', '#2b1e1b'],
+  'botanical-print': ['#be954f', '#5f8264', '#f4f6f0', '#1a2b22'],
 }
 
 const THEME_COLORS: Record<ThemeId, string> = {
-  'midnight-velvet': '#0b0711',
-  'ivory-blush': '#faf4ec',
-  'sage-cream': '#f4f6f0',
+  'cinema-vermilion': '#0b0711',
+  'mineral-slate': '#0d1b1e',
+  'botanical-print': '#f4f6f0',
 }
 
 const ACCENT_COLORS: Record<ThemeId, string> = {
-  'midnight-velvet': '#e7c384',
-  'ivory-blush': '#c9a66b',
-  'sage-cream': '#be954f',
+  'cinema-vermilion': '#e7c384',
+  'mineral-slate': '#c9a66b',
+  'botanical-print': '#be954f',
 }
 
 const ROSE_COLORS: Record<ThemeId, string> = {
-  'midnight-velvet': '#d98ea0',
-  'ivory-blush': '#b55d69',
-  'sage-cream': '#5f8264',
+  'cinema-vermilion': '#d98ea0',
+  'mineral-slate': '#b55d69',
+  'botanical-print': '#5f8264',
 }
 
 const isKeepsake = (): boolean => {

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const ThemeId = z.enum(['midnight-velvet', 'ivory-blush', 'sage-cream'])
+export const ThemeId = z.enum(['cinema-vermilion', 'mineral-slate', 'botanical-print'])
 export type ThemeId = z.infer<typeof ThemeId>
 
 export const LangId = z.enum(['en', 'fr', 'ar'])
@@ -83,7 +83,7 @@ export const ProposalConfigSchema = z.object({
   landingMode: z.enum(['chooser', 'proposal']).default('chooser'),
   showCreatorBadge: z.boolean().default(true),
 
-  theme: ThemeId.default('midnight-velvet'),
+  theme: ThemeId.default('cinema-vermilion'),
   lang: LangId.default('en'),
 
   senderName: z.string().min(1, 'Sender name is required'),

@@ -115,18 +115,24 @@ export const LandingChooser = ({
   const nextTheme = () => onThemeChange(nextInList(THEMES, theme))
   const nextLang = () => onLangChange(nextInList(LANGUAGES, lang))
 
-  const themeNames: Record<'midnight' | 'ivory' | 'sage', Record<LangId, string>> = {
-    midnight: { en: 'Midnight Velvet', fr: 'Velours de minuit', ar: 'مخمل الليالي' },
-    ivory: { en: 'Ivory Blush', fr: 'Ivoire et blush', ar: 'العاج والخجل' },
-    sage: { en: 'Sage Cream', fr: 'Sauge et crème', ar: 'المريمية والكريم' },
+  const themeNames: Record<'cinema' | 'mineral' | 'botanical', Record<LangId, string>> = {
+    cinema: { en: 'Cinema Vermilion', fr: 'Cinéma Vermillon', ar: 'السينما الفيرميلية' },
+    mineral: { en: 'Mineral Slate', fr: 'Ardoise Minérale', ar: 'الردهة المعدنية' },
+    botanical: { en: 'Botanical Print', fr: 'Impression Botanique', ar: 'الطباعة النباتية' },
   }
   // Map stored theme ids to display keys.
   const themeKey =
-    theme === 'midnight-velvet'
-      ? 'midnight'
-      : theme === 'ivory-blush'
-        ? 'ivory'
-        : 'sage'
+    theme === 'cinema-vermilion'
+      ? 'cinema'
+      : theme === 'mineral-slate'
+        ? 'mineral'
+        : theme === 'botanical-print'
+          ? 'botanical'
+          : theme === 'midnight-velvet'
+            ? 'cinema'
+            : theme === 'ivory-blush'
+              ? 'mineral'
+              : 'botanical'
 
   return (
     <div className="fixed inset-0 z-10 flex flex-col items-center justify-center p-6 text-center overflow-hidden">

@@ -8,7 +8,7 @@ export const defaultConfig: ProposalConfig = ProposalConfigSchema.parse({
   landingMode: 'chooser',
   showCreatorBadge: true,
 
-  theme: 'midnight-velvet',
+  theme: 'cinema-vermilion',
   lang: 'en',
 
   senderName: 'Alex',

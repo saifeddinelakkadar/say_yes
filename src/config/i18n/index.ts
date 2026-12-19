@@ -156,6 +156,22 @@ export type TranslationKey =
   | 'photo.constellation'
   | 'photo.vinyl'
   | 'photo.botanical'
+  | 'landing.edition'
+  | 'landing.subtitle'
+  | 'landing.demo'
+  | 'landing.create'
+  | 'landing.privacy'
+  | 'landing.fork'
+  | 'scene1.title'
+  | 'scene1.subtitle'
+  | 'scene1.start'
+  | 'scene2.title'
+  | 'scene2.subtitle'
+  | 'scene2.continue'
+  | 'scene2.back'
+  | 'contact.caption'
+  | 'contact.date'
+  | 'contact.location'
 
 export type Translations = Record<TranslationKey, string>
 
@@ -308,6 +324,22 @@ export const en: Translations = {
   'finale.box.opening': 'Unlocking your keepsake…',
   'finale.centerpiece.ring': 'A ring for you',
   'finale.centerpiece.locket': 'A locket for you',
+  'landing.edition': 'EDITION 2026',
+  'landing.subtitle': 'A love story written in light. Design your moment, share it as one link — no servers, no signups.',
+  'landing.demo': '01 — VIEW LIVE DEMO →',
+  'landing.create': '02 — BUILD YOURS →',
+  'landing.privacy': 'NO SERVERS · NO SIGNUP · OPEN SOURCE MIT',
+  'landing.fork': 'FORK ON GITHUB',
+  'scene1.title': 'THE PREMIERE',
+  'scene1.subtitle': 'A Proposal in Four Cuts',
+  'scene1.start': 'START THE REEL →',
+  'scene2.title': 'CONTACT SHEET',
+  'scene2.subtitle': 'Selected Frames',
+  'scene2.continue': 'CUT TO THE QUESTION →',
+  'scene2.back': '← 01',
+  'contact.caption': 'Caption',
+  'contact.date': 'Date',
+  'contact.location': 'Location',
 }
 
 export const fr: Translations = {
@@ -459,6 +491,22 @@ export const fr: Translations = {
   'finale.box.opening': 'Ouverture de votre boîte à souvenirs…',
   'finale.centerpiece.ring': 'Une bague pour vous',
   'finale.centerpiece.locket': 'Un médaillon pour vous',
+  'landing.edition': 'ÉDITION 2026',
+  'landing.subtitle': 'Une histoire d\'amour écrite à la lumière. Concevez votre moment, partagez-le en un seul lien — sans serveurs, sans inscriptions.',
+  'landing.demo': '01 — VOIR LA DÉMO EN DIRECT →',
+  'landing.create': '02 — CRÉEZ LA VÔTRE →',
+  'landing.privacy': 'AUCUN SERVEUR · AUCUNE INSCRIPTION · OPEN SOURCE MIT',
+  'landing.fork': 'FORK SUR GITHUB',
+  'scene1.title': 'LA PREMIÈRE',
+  'scene1.subtitle': 'Une Proposition en Quatre Coupes',
+  'scene1.start': 'LANCER LE FILM →',
+  'scene2.title': 'PLAN CONTACT',
+  'scene2.subtitle': 'Cadres Sélectionnés',
+  'scene2.continue': 'COUPER VERS LA QUESTION →',
+  'scene2.back': '← 01',
+  'contact.caption': 'Légende',
+  'contact.date': 'Date',
+  'contact.location': 'Lieu',
 }
 
 export const ar: Translations = {
@@ -610,6 +658,22 @@ export const ar: Translations = {
   'finale.box.opening': 'جارٍ فتح صندوق التذكارات…',
   'finale.centerpiece.ring': 'خاتم لك',
   'finale.centerpiece.locket': 'ميدالية لك',
+  'landing.edition': 'إصدار 2026',
+  'landing.subtitle': 'قصة حب مكتوبة بالنور. صمِّم لحظة، وشاركها كرابط واحد — بدون خوادم، بدون تسجيل.',
+  'landing.demo': '٠١ — عَرْض التَّجْرِبَة المُبَاشِرَة →',
+  'landing.create': '٠٢ — اِبْنِ خَاصَّتَكَ →',
+  'landing.privacy': 'لَا خَوَادِمَ · لَا تَسْجِيلَ · مَفْتُوح المَصْدَر MIT',
+  'landing.fork': 'فُورك عَلَى غِيتْهَب',
+  'scene1.title': 'العَرْض الأَوَّل',
+  'scene1.subtitle': 'اقْتِرَاح زَوَاج فِي أَرْبَعَة مَشَاهِد',
+  'scene1.start': 'ابْدَأ الرِّحْلَة →',
+  'scene2.title': 'صَفْحَة الاتِّصَال',
+  'scene2.subtitle': 'الإِطَارَات المُخْتَارَة',
+  'scene2.continue': 'اقْطَعْ نَحْوَ السُّؤَال →',
+  'scene2.back': '← ٠١',
+  'contact.caption': 'التَّعْلِيق',
+  'contact.date': 'التَّارِيخ',
+  'contact.location': 'الْمَكَان',
 }
 
 export const translations: Record<LangId, Translations> = { en, fr, ar }

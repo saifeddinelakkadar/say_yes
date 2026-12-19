@@ -15,27 +15,26 @@
   --font-3xl: clamp(2.75rem, 2.2rem + 1.2vw, 3.75rem);
   --font-4xl: clamp(3.5rem, 2.8rem + 1.8vw, 4.75rem);
 
-  /* ---------- Tokens (midnight-velvet default) ---------- */
-  --bg: #0b0711;
-  --bg-surface: rgba(248, 242, 232, 0.045);
-  --bg-elevated: rgba(248, 242, 232, 0.07);
-  --text: #f8f2e8;
-  --text-muted: #b9a8bc;
-  --accent: #e7c384;
-  --accent-hover: #f3d9a8;
-  --rose: #d98ea0;
-  --rose-dark: #b96e80;
-  --ivory: #f8f2e8;
-  --seal: #c9a66b;
-
-  --font-heading: 'Cormorant Garamond', 'Amiri', 'Playfair Display', serif;
-  --font-body: 'DM Sans', 'Cairo', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', 'Amiri', serif;
+  /* ---------- Tokens (cinema-vermilion default) ---------- */
+  --bg: #0A0A0B;
+  --bg-surface: #121215;
+  --bg-elevated: #1A1A1E;
+  --text: #F3EFE6;
+  --text-muted: #9A9690;
+  --accent: #E13C24;
+  --accent-hover: #F44D1A;
+  --rose: #D98EA0;
+  --rose-dark: #B96E80;
+  --ivory: #F8F2E8;
+  --seal: #C96F4A;
+  --font-heading: 'Syne', 'Bricolage Grotesque', 'Fraunces', serif;
+  --font-body: 'Bricolage Grotesque', 'DM Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Syne', serif;
 
   --radius: 14px;
   --radius-full: 9999px;
   --shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(231, 195, 132, 0.12);
+    0 0 0 1px rgba(225, 60, 36, 0.12);
   --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
   --transition: 300ms cubic-bezier(0.23, 1, 0.32, 1);
   --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -44,58 +43,58 @@
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
-/* ---------- Theme: midnight-velvet (Candlelit Luxury Cinema) ---------- */
-[data-theme='midnight-velvet'] {
-  --bg: #0b0711;
-  --bg-surface: rgba(248, 242, 232, 0.045);
-  --bg-elevated: rgba(248, 242, 232, 0.07);
-  --text: #f8f2e8;
-  --text-muted: #b9a8bc;
-  --accent: #e7c384;
-  --accent-hover: #f3d9a8;
-  --rose: #d98ea0;
-  --rose-dark: #b96e80;
-  --ivory: #f8f2e8;
-  --seal: #c9a66b;
-  --font-heading: 'Cormorant Garamond', 'Amiri', 'Playfair Display', serif;
-  --font-body: 'DM Sans', 'Cairo', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', 'Amiri', serif;
+/* ---------- Theme: cinema-vermilion (Default — A24 Film Title Sequence) ---------- */
+[data-theme='cinema-vermilion'] {
+  --bg: #0A0A0B;
+  --bg-surface: #121215;
+  --bg-elevated: #1A1A1E;
+  --text: #F3EFE6;
+  --text-muted: #9A9690;
+  --accent: #E13C24;
+  --accent-hover: #F44D1A;
+  --rose: #D98EA0;
+  --rose-dark: #B96E80;
+  --ivory: #F8F2E8;
+  --seal: #C96F4A;
+  --font-heading: 'Syne', 'Bricolage Grotesque', 'Fraunces', serif;
+  --font-body: 'Bricolage Grotesque', 'DM Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Syne', serif;
 }
 
-/* ---------- Theme: ivory-blush (Timeless Letterpress Stationery) ---------- */
-[data-theme='ivory-blush'] {
-  --bg: #faf4ec;
-  --bg-surface: #f1e6d8;
-  --bg-elevated: #e8dcc4;
-  --text: #2b1e1b;
-  --text-muted: #6d5650;
-  --accent: #c9a66b;
-  --accent-hover: #d9bd8f;
-  --rose: #b55d69;
-  --rose-dark: #9a4a55;
-  --ivory: #faf4ec;
-  --seal: #b5833d;
+/* ---------- Theme: mineral-slate (Deep Petrol Slate) ---------- */
+[data-theme='mineral-slate'] {
+  --bg: #0D1B1E;
+  --bg-surface: #13262A;
+  --bg-elevated: #1A2F33;
+  --text: #EFEAE0;
+  --text-muted: #93A8AC;
+  --accent: #C96F4A;
+  --accent-hover: #D9A06A;
+  --rose: #B55D69;
+  --rose-dark: #9A4A55;
+  --ivory: #FAF4EC;
+  --seal: #B5833D;
   --font-heading: 'Newsreader', 'Amiri', 'Playfair Display', serif;
   --font-body: 'DM Sans', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Newsreader', 'Amiri', serif;
 }
 
-/* ---------- Theme: sage-cream (Sunlit Botanical Garden Invitation) ---------- */
-[data-theme='sage-cream'] {
-  --bg: #f4f6f0;
-  --bg-surface: #e6ede2;
-  --bg-elevated: #d9e2d5;
-  --text: #1a2b22;
-  --text-muted: #4f6658;
-  --accent: #be954f;
-  --accent-hover: #cda86f;
-  --rose: #5f8264;
-  --rose-dark: #4c6a50;
-  --ivory: #f4f6f0;
-  --seal: #be954f;
-  --font-heading: 'Fraunces', 'Amiri', 'Playfair Display', serif;
-  --font-body: 'Plus Jakarta Sans', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Fraunces', 'Amiri', serif;
+/* ---------- Theme: botanical-print (Warm Parchment / Botanical Cyanotype) ---------- */
+[data-theme='botanical-print'] {
+  --bg: #F2EFE8;
+  --bg-surface: #EAE5DB;
+  --bg-elevated: #DEDBD5;
+  --text: #13241B;
+  --text-muted: #355C45;
+  --accent: #D9512C;
+  --accent-hover: #C8441A;
+  --rose: #5F8264;
+  --rose-dark: #4C6A50;
+  --ivory: #F2EFE8;
+  --seal: #A07C3A;
+  --font-heading: '"Fraunces", "Newsreader", "Amiri", serif';
+  --font-body: '"Plus Jakarta Sans", "Tajawal", ui-sans-serif, system-ui, sans-serif';
+  --font-display: 'Fraunces', 'Newsreader', 'Amiri', serif;
 }
 
 html, body, #root {
@@ -174,7 +173,7 @@ body {
 }
 .btn-editorial-primary {
   background: var(--accent);
-  color: #0b0711;
+  color: #0A0A0B;
   border-color: var(--accent);
 }
 .btn-editorial-primary:hover {
@@ -188,7 +187,7 @@ body {
 }
 .btn-editorial-outline:hover {
   border-color: var(--accent);
-  background: rgba(231, 195, 132, 0.08);
+  background: rgba(225, 60, 36, 0.08);
 }
 
 /* ---------- Theme card surfaces ---------- */
@@ -271,4 +270,5 @@ body {
 /* Logical text alignment reset — never use text-left/right in components. */
 [dir="rtl"] {
   text-align: start;
+  letter-spacing: normal !important;
 }

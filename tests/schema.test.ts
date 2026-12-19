@@ -21,7 +21,7 @@ describe('proposal config schema', () => {
     if (result.success) {
       expect(result.data.senderName).toBe('Alex')
       expect(result.data.partnerName).toBe('Sam')
-      expect(result.data.theme).toBe('midnight-velvet')
+      expect(result.data.theme).toBe('cinema-vermilion')
       expect(result.data.lang).toBe('en')
       expect(result.data.landingMode).toBe('chooser')
       expect(result.data.showCreatorBadge).toBe(true)
@@ -33,7 +33,7 @@ describe('proposal config schema', () => {
     expect(result.success).toBe(true)
     if (result.success) {
       expect(result.data.landingMode).toBe('chooser')
-      expect(result.data.theme).toBe('midnight-velvet')
+      expect(result.data.theme).toBe('cinema-vermilion')
       expect(result.data.lang).toBe('en')
       expect(result.data.enableGate).toBe(true)
       expect(result.data.timelineCards).toEqual([])

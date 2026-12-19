@@ -14,7 +14,7 @@ describe('shareCodec', () => {
     senderName: 'Alex',
     partnerName: 'Sam',
     question: 'Will you marry me?',
-    theme: 'midnight-velvet',
+    theme: 'cinema-vermilion',
   }
 
   it('round-trips a simple config', () => {
@@ -35,7 +35,7 @@ describe('shareCodec', () => {
       senderName: 'أليكس',
       partnerName: 'سام',
       question: 'هل تتزوجينني؟',
-      theme: 'midnight-velvet',
+      theme: 'cinema-vermilion',
     }
     const encoded = encodePayload(arabic)
     const decoded = decodePayload(encoded.payload)
@@ -51,7 +51,7 @@ describe('shareCodec', () => {
       senderName: 'José',
       partnerName: 'Marie 💍',
       question: 'Oui? 💖',
-      theme: 'ivory-blush',
+      theme: 'botanical-print',
     }
     const encoded = encodePayload(unicode)
     const decoded = decodePayload(encoded.payload)
@@ -138,21 +138,21 @@ describe('qrExport', () => {
     expect(isLightColor('#1a1a2e')).toBe(false)
   })
 
-  it('qrColors: light theme uses dark QR modules', () => {
-    const { dark, light } = qrColors('ivory-blush')
+  it('qrColors: light theme (botanical-print) uses dark QR modules', () => {
+    const { dark, light } = qrColors('botanical-print')
     expect(dark).toBe('#000000')
-    expect(light).toBe('#f1eadf')
+    expect(light).toBe('#EAE5DB')
   })
 
-  it('qrColors: dark theme uses light QR modules', () => {
-    const { dark, light } = qrColors('midnight-velvet')
+  it('qrColors: dark theme (cinema-vermilion) uses light QR modules', () => {
+    const { dark, light } = qrColors('cinema-vermilion')
     expect(dark).toBe('#ffffff')
-    expect(light).toBe('#161422')
+    expect(light).toBe('#121215')
   })
 
-  it('qrColors: sage theme uses dark QR modules', () => {
-    const { dark, light } = qrColors('sage-cream')
-    expect(dark).toBe('#000000')
-    expect(light).toBe('#e7ece4')
+  it('qrColors: dark theme (mineral-slate) uses light QR modules', () => {
+    const { dark, light } = qrColors('mineral-slate')
+    expect(dark).toBe('#ffffff')
+    expect(light).toBe('#13262A')
   })
 })
