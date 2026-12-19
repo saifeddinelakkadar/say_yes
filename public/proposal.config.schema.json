@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://say-yes-studio.example/proposal.config.schema.json",
+  "title": "Say Yes Studio Proposal Config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "string", "default": "1.0.0" },
+    "landingMode": { "type": "string", "enum": ["chooser", "proposal"], "default": "chooser" },
+    "showCreatorBadge": { "type": "boolean", "default": true },
+
+    "theme": { "type": "string", "enum": ["midnight-velvet", "ivory-blush", "sage-cream"], "default": "midnight-velvet" },
+    "lang": { "type": "string", "enum": ["en", "fr", "ar"], "default": "en" },
+
+    "senderName": { "type": "string", "minLength": 1 },
+    "partnerName": { "type": "string", "minLength": 1 },
+    "relationshipPreset": { "type": "string", "enum": ["marriage", "ask-out", "vow-renewal", "custom"], "default": "marriage" },
+    "customQuestion": { "type": "string" },
+    "customSubtitle": { "type": "string" },
+
+    "relationshipStartDate": { "type": "string", "format": "date-time" },
+
+    "enableGate": { "type": "boolean", "default": true },
+    "enableTimeline": { "type": "boolean", "default": true },
+    "enableWarmup": { "type": "boolean", "default": true },
+    "enableHeartCaptcha": { "type": "boolean", "default": true },
+    "enableProposalArena": { "type": "boolean", "default": true },
+    "enableFinale": { "type": "boolean", "default": true },
+
+    "gatePasscode": { "type": "string" },
+    "gateHint": { "type": "string" },
+    "audioUrl": { "type": "string", "format": "uri" },
+    "contactPhone": { "type": "string" },
+
+    "timelineCards": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "date", "title", "location", "caption"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "date": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "location": { "type": "string", "minLength": 1 },
+          "caption": { "type": "string", "minLength": 1 },
+          "imageUrl": { "type": "string" }
+        }
+      }
+    },
+
+    "reasonCards": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+
+    "scratchSecret": { "type": "string" },
+
+    "quizQuestions": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "question", "options", "correctIndex", "reaction"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "question": { "type": "string", "minLength": 1 },
+          "options": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string", "minLength": 1 } },
+          "correctIndex": { "type": "integer", "minimum": 0, "maximum": 2 },
+          "reaction": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+
+    "intensity": { "type": "string", "enum": ["gentle", "balanced", "chaos"], "default": "balanced" },
+
+    "mechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "magneticDodge": { "type": "boolean", "default": true },
+        "guiltTripCopy": { "type": "boolean", "default": true },
+        "inverseScale": { "type": "boolean", "default": true },
+        "baitAndSwitch": { "type": "boolean", "default": true },
+        "decoyClones": { "type": "boolean", "default": true },
+        "physicsWobble": { "type": "boolean", "default": true },
+        "sarcasticModal": { "type": "boolean", "default": true },
+        "flipToYes": { "type": "boolean", "default": true },
+        "heartCaptcha": { "type": "boolean", "default": true },
+        "holdToConfirm": { "type": "boolean", "default": true }
+      }
+    },
+
+    "pleaPhrases": { "type": "array", "default": [], "items": { "type": "string", "minLength": 1 } },
+
+    "loveLetter": { "type": "string", "minLength": 1 },
+    "certificateTitle": { "type": "string", "minLength": 1 },
+    "certificateNote": { "type": "string" },
+
+    "celebration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dinnerVibes", "desserts", "activities"],
+      "properties": {
+        "dinnerVibes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "desserts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "activities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": ["senderName", "partnerName", "loveLetter", "certificateTitle", "celebration"]
+}
