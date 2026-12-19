@@ -71,6 +71,12 @@ export type TranslationKey =
   | 'finale.keepsake'
   | 'finale.accepted'
   | 'finale.replay'
+  | 'finale.certificateTitle'
+  | 'finale.certificate.body1'
+  | 'finale.certificate.body2'
+  | 'finale.certificate.body3'
+  | 'finale.certificate.acceptedOn'
+  | 'finale.certificate.celebrationPlans'
   | 'creator.title'
   | 'creator.step1'
   | 'creator.step2'
@@ -124,6 +130,16 @@ export type TranslationKey =
   | 'language'
   | 'theme'
   | 'replay'
+  | 'finale.box.title'
+  | 'finale.box.opening'
+  | 'finale.centerpiece.ring'
+  | 'finale.centerpiece.locket'
+  | 'photo.cafe'
+  | 'photo.cups'
+  | 'photo.paperplane'
+  | 'photo.constellation'
+  | 'photo.vinyl'
+  | 'photo.botanical'
 
 export type Translations = Record<TranslationKey, string>
 
@@ -197,6 +213,12 @@ export const en: Translations = {
   'finale.copyAnswer': 'Copy My Answer',
   'finale.keepsake': 'Saved Keepsake',
   'finale.accepted': 'You said YES to',
+  'finale.certificateTitle': 'Official Yes Certificate',
+  'finale.certificate.body1': 'This certifies that',
+  'finale.certificate.body2': 'has joyfully and officially said',
+  'finale.certificate.body3': 'to',
+  'finale.certificate.acceptedOn': 'Accepted on',
+  'finale.certificate.celebrationPlans': 'Celebration plans:',
   'finale.replay': 'Replay the Journey',
   'creator.title': 'Creator Studio',
   'creator.step1': 'Basics',
@@ -251,6 +273,16 @@ export const en: Translations = {
   'language': 'Language',
   'theme': 'Theme',
   'replay': 'Replay',
+  'photo.cafe': 'Corner Café — where our first hello spilled into laughter',
+  'photo.cups': 'Two warm cups, one quiet afternoon',
+  'photo.paperplane': 'A folded note that traveled across town',
+  'photo.constellation': 'Stargazing on our favorite blanket',
+  'photo.vinyl': 'The song we danced to until sunrise',
+  'photo.botanical': 'Wildflowers picked on a long walk',
+  'finale.box.title': 'Your Keepsake Box',
+  'finale.box.opening': 'Unlocking your keepsake…',
+  'finale.centerpiece.ring': 'A ring for you',
+  'finale.centerpiece.locket': 'A locket for you',
 }
 
 export const fr: Translations = {
@@ -323,6 +355,12 @@ export const fr: Translations = {
   'finale.copyAnswer': 'Copier ma réponse',
   'finale.keepsake': 'Souvenir Sauvegardé',
   'finale.accepted': 'Vous avez dit OUI à',
+  'finale.certificateTitle': 'Official Yes Certificate',
+  'finale.certificate.body1': 'Cette certificat atteste que',
+  'finale.certificate.body2': 'a joyeusement et officiellement dit',
+  'finale.certificate.body3': 'à',
+  'finale.certificate.acceptedOn': 'Accepté le',
+  'finale.certificate.celebrationPlans': 'Plans de célébration:',
   'finale.replay': 'Rejouer le Parcours',
   'creator.title': 'Studio Créateur',
   'creator.step1': 'Bases',
@@ -377,6 +415,16 @@ export const fr: Translations = {
   'language': 'Langue',
   'theme': 'Thème',
   'replay': 'Rejouer',
+  'photo.cafe': 'Café du Coin — où notre premier bonjour a dégénéré en rires',
+  'photo.cups': 'Deux tasses chaudes, un après-midi tranquille',
+  'photo.paperplane': 'Un mot plié qui a traversé la ville',
+  'photo.constellation': 'Observation des étoiles sur notre couverture préférée',
+  'photo.vinyl': 'La chanson sur laquelle nous avons dansé jusqu\'à l\'aube',
+  'photo.botanical': 'Des fleurs des champs cueillies lors d\'une longue promenade',
+  'finale.box.title': 'Votre boîte à souvenirs',
+  'finale.box.opening': 'Ouverture de votre boîte à souvenirs…',
+  'finale.centerpiece.ring': 'Une bague pour vous',
+  'finale.centerpiece.locket': 'Un médaillon pour vous',
 }
 
 export const ar: Translations = {
@@ -449,6 +497,12 @@ export const ar: Translations = {
   'finale.copyAnswer': 'نسخ إجابتي',
   'finale.keepsake': 'الذكرى المحفوظة',
   'finale.accepted': 'لقد قلت نعم لـ',
+  'finale.certificateTitle': 'شهادة نعم الرسمية',
+  'finale.certificate.body1': 'هذا يثبت أن',
+  'finale.certificate.body2': 'قد قال نعم بحرارة وبشكل رسمي',
+  'finale.certificate.body3': 'إلى',
+  'finale.certificate.acceptedOn': 'تم القبول في',
+  'finale.certificate.celebrationPlans': 'خطط الاحتفال:',
   'finale.replay': 'إعادة الرحلة',
   'creator.title': 'استوديو المنشئ',
   'creator.step1': 'الأساسيات',
@@ -503,6 +557,16 @@ export const ar: Translations = {
   'language': 'اللغة',
   'theme': 'السمة',
   'replay': 'إعادة',
+  'photo.cafe': 'مقهى الزاوية — حيث تحولت تحيتنا الأولى إلى ضحك',
+  'photo.cups': 'كوبان دافئان، بعد ظهر هادئ',
+  'photo.paperplane': 'رسالة مطوية عبرت المدينة',
+  'photo.constellation': 'مراقبة النجوم على بطانيتنا المفضلة',
+  'photo.vinyl': 'الأغنية التي رقصنا عليها حتى الفجر',
+  'photo.botanical': 'زهور برية قطفناها في نزهة طويلة',
+  'finale.box.title': 'صندوق التذكارات الخاص بك',
+  'finale.box.opening': 'جارٍ فتح صندوق التذكارات…',
+  'finale.centerpiece.ring': 'خاتم لك',
+  'finale.centerpiece.locket': 'ميدالية لك',
 }
 
 export const translations: Record<LangId, Translations> = { en, fr, ar }

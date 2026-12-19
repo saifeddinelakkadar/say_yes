@@ -63,7 +63,7 @@ const FLIP_THRESHOLDS: Record<Intensity, number> = { gentle: 5, balanced: 3, cha
 const MAX_DECOY_CLONES = 6
 const MOBILE_MAX_DECOY_CLONES = 2
 // Minimum center-to-center distance so decoys never overlap the primary buttons or each other.
-const DECOY_MIN_DIST = 78
+export const DECOY_MIN_DIST = 78
 
 const PLEA_BY_ATTEMPT: Record<number, string> = {
   1: "Please? I'm asking nicely.",
@@ -97,7 +97,7 @@ const dist = (a: Point, b: Point): number =>
  *  and every existing decoy by at least DECOY_MIN_DIST px. Retries up to 40
  *  times; falls back to a point pushed away from Yes if crowded.
  */
-const spawnDecoyClone = (
+export const spawnDecoyClone = (
   state: PersuasionState,
   config: PersuasionConfig,
 ): DecoyClone => {

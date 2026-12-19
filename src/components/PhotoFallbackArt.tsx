@@ -1,36 +1,11 @@
 import type { LangId } from '../config/schema'
+import { t } from '../config/i18n'
+import type { TranslationKey } from '../config/i18n'
 
 interface PhotoFallbackArtProps {
   kind: 'cafe' | 'cups' | 'paperplane' | 'constellation' | 'vinyl' | 'botanical'
   lang: LangId
   className?: string
-}
-
-const captions: Record<LangId, Record<string, string>> = {
-  en: {
-    cafe: 'Corner Café — where our first hello spilled into laughter',
-    cups: 'Two warm cups, one quiet afternoon',
-    paperplane: 'A folded note that traveled across town',
-    constellation: 'Stargazing on our favorite blanket',
-    vinyl: 'The song we danced to until sunrise',
-    botanical: 'Wildflowers picked on a long walk',
-  },
-  fr: {
-    cafe: 'Le Café du Coin — où notre premier bonjour a dégénéré en rires',
-    cups: 'Deux tasses chaudes, un après-midi tranquille',
-    paperplane: 'Un mot plié qui a traversé la ville',
-    constellation: 'Observation des étoiles sur notre couverture préférée',
-    vinyl: 'La chanson sur laquelle nous avons dansé jusqu\'à l\'aube',
-    botanical: 'Des fleurs des champs cueillies lors d\'une longue promenade',
-  },
-  ar: {
-    cafe: 'مقهى الزاوية — حيث تحولت تحيتنا الأولى إلى ضحك',
-    cups: 'كوبان دافئان، بعد ظهر هادئ',
-    paperplane: 'رسالة مطوية عبرت المدينة',
-    constellation: 'مراقبة النجوم على بطانيتنا المفضلة',
-    vinyl: 'الأغنية التي رقصنا عليها حتى الفجر',
-    botanical: 'زهور برية قطفناها في نزهة طويلة',
-  },
 }
 
 interface ArtPart {
@@ -62,7 +37,7 @@ export const PhotoFallbackArt = ({
   lang,
   className,
 }: PhotoFallbackArtProps): React.ReactElement => {
-  const caption = captions[lang][kind]
+  const caption = t(lang, `photo.${kind}` as TranslationKey)
 
   const art = (() => {
     switch (kind) {

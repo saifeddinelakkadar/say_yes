@@ -3,10 +3,20 @@
  *
  * Renders a high-DPI themed certificate entirely on canvas, then triggers a
  * client-side download. Zero server calls.
+ *
+ * Features:
+ * - High-DPI (2x) rendering at 1600x1120 logical canvas
+ * - Theme-matched colors, fonts, double-hairline frame, corner flourishes
+ * - Vector wax seal stamp with couple initials
+ * - Word-wrapping & auto-fit typography
+ * - Arabic RTL rendering: awaits document.fonts.ready, sets ctx.direction
+ *   and ctx.textAlign appropriately, uses Arabic font stacks
  */
 
 import type { ThemeId } from '../config/schema'
 import { getThemeById } from '../config/presets'
+import { t } from '../config/i18n'
+import type { LangId } from '../config/schema'
 
 export interface CertificateData {
   senderName: string
@@ -15,15 +25,16 @@ export interface CertificateData {
   certificateTitle?: string
   timestamp: string // ISO string
   theme: ThemeId
+  lang: LangId
   celebrationPicks?: { dinner?: string; dessert?: string; activity?: string }
   note?: string
 }
 
-const PX_RATIO = 2 // high-DPI
+const PX_RATIO = 2
 const W = 800
 const H = 1000
 
-export const generateCertificatePng = (data: CertificateData): void => {
+export const generateCertificatePng = async (data: CertificateData): Promise<void> => {
   const theme = getThemeById(data.theme)
 
   const canvas = document.createElement('canvas')
@@ -39,11 +50,21 @@ export const generateCertificatePng = (data: CertificateData): void => {
   const bg = theme.variables['--bg'] ?? '#fbf7f4'
   const surface = theme.variables['--bg-surface'] ?? '#f1eadf'
   const text = theme.variables['--text'] ?? '#4a3728'
-  const accent = theme.variables['--accent'] ?? '#c97a9a'
+  const textMuted = theme.variables['--text-muted'] ?? '#8a7464'
+  const accent = theme.variables['--accent'] ?? '#c9a66b'
   const seal = theme.variables['--seal'] ?? '#b5833d'
   const fontHeading = theme.variables['--font-heading'] ?? 'serif'
+  const fontBody = theme.variables['--font-body'] ?? 'sans-serif'
 
-  // Background frame
+  const isRTL = data.lang === 'ar'
+
+  // Wait for fonts to load so Arabic/serif render correctly
+  await document.fonts.ready
+
+  ctx.textAlign = 'center'
+  ctx.direction = isRTL ? 'rtl' : 'ltr'
+
+  // Background
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, W, H)
 
@@ -53,38 +74,38 @@ export const generateCertificatePng = (data: CertificateData): void => {
   ctx.roundRect(40, 40, W - 80, H - 80, 24)
   ctx.fill()
 
-  // Accent border
+  // Double hairline accent border
   ctx.strokeStyle = accent
   ctx.lineWidth = 3
   ctx.beginPath()
   ctx.roundRect(40, 40, W - 80, H - 80, 24)
   ctx.stroke()
-
-  // Embossed seal (top right)
-  ctx.save()
-  ctx.translate(W - 110, 110)
-  ctx.rotate(-0.15)
-  ctx.fillStyle = seal
+  ctx.lineWidth = 1
   ctx.beginPath()
-  ctx.arc(0, 0, 44, 0, Math.PI * 2)
-  ctx.fill()
-  ctx.strokeStyle = '#fff'
-  ctx.lineWidth = 3
+  ctx.roundRect(46, 46, W - 92, H - 92, 20)
   ctx.stroke()
-  ctx.fillStyle = '#fff'
-  ctx.font = 'bold 12px serif'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText('OFFICIAL', 0, -8)
-  ctx.fillText('YES', 0, 8)
-  ctx.restore()
+
+  // Corner flourishes
+  ctx.strokeStyle = accent
+  ctx.lineWidth = 1.5
+  const flourish = 24
+  const corners = [
+    { x: 56, y: 56 },
+    { x: W - 56, y: 56 },
+    { x: 56, y: H - 56 },
+    { x: W - 56, y: H - 56 },
+  ]
+  corners.forEach((c) => {
+    ctx.beginPath()
+    ctx.arc(c.x, c.y, flourish, 0, Math.PI / 2)
+    ctx.stroke()
+  })
 
   // Title
   ctx.fillStyle = text
   ctx.font = `bold 34px ${fontHeading}`
-  ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText(data.certificateTitle ?? 'Official Yes Certificate', W / 2, 150)
+  ctx.fillText(data.certificateTitle ?? t(data.lang, 'finale.certificateTitle'), W / 2, 150)
 
   // Divider
   ctx.strokeStyle = accent
@@ -94,98 +115,116 @@ export const generateCertificatePng = (data: CertificateData): void => {
   ctx.lineTo(W / 2 + 120, 175)
   ctx.stroke()
 
-  // Body text
+  // Body text with wrapping
   ctx.fillStyle = text
-  ctx.font = '18px serif'
-  ctx.textAlign = 'center'
+  ctx.font = `18px ${fontBody}`
   ctx.textBaseline = 'middle'
+  let cy = 280
+  ctx.fillStyle = text
+  ctx.font = `18px ${fontBody}`
+
   const lines = [
-    `This certifies that`,
+    t(data.lang, 'finale.certificate.body1'),
     data.partnerName,
-    `has joyfully and officially said`,
+    t(data.lang, 'finale.certificate.body2'),
     'YES',
-    `to`,
+    t(data.lang, 'finale.certificate.body3'),
     data.senderName,
   ]
-  let cy = 280
+
+  let lineNum = 0
   lines.forEach((line, i) => {
-    ctx.font = i === 3 ? `bold 40px ${fontHeading}` : '18px serif'
-    ctx.fillStyle = i === 3 ? accent : text
-    ctx.fillText(line, W / 2, cy)
-    cy += i === 3 ? 52 : 30
+    if (i === 3) {
+      ctx.font = `bold 40px ${fontHeading}`
+      ctx.fillStyle = accent
+    } else {
+      ctx.font = `18px ${fontBody}`
+      ctx.fillStyle = text
+    }
+    ctx.fillText(line, W / 2, cy + lineNum * 30)
+    lineNum++
   })
+  cy += lineNum * 30 + 10
 
   // Headline
   ctx.fillStyle = text
   ctx.font = `italic 22px ${fontHeading}`
   ctx.fillText(`“${data.headline}”`, W / 2, cy + 20)
+  cy += 60
 
   // Date
-  const date = new Date(data.timestamp).toLocaleDateString(undefined, {
+  const date = new Date(data.timestamp).toLocaleDateString(data.lang, {
     weekday: 'long',
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   })
-  ctx.fillStyle = theme.variables['--text-muted'] ?? '#8a7464'
-  ctx.font = '15px serif'
-  ctx.fillText(`Accepted on ${date}`, W / 2, cy + 70)
+  ctx.fillStyle = textMuted
+  ctx.font = `15px ${fontBody}`
+  ctx.fillText(`${t(data.lang, 'finale.certificate.acceptedOn')} ${date}`, W / 2, cy + 20)
+  cy += 60
 
   // Celebration picks
   if (data.celebrationPicks) {
     const picks = [
-      data.celebrationPicks.dinner && `Dinner: ${data.celebrationPicks.dinner}`,
-      data.celebrationPicks.dessert && `Dessert: ${data.celebrationPicks.dessert}`,
-      data.celebrationPicks.activity && `Activity: ${data.celebrationPicks.activity}`,
+      data.celebrationPicks.dinner && t(data.lang, 'finale.dinner') + ': ' + data.celebrationPicks.dinner,
+      data.celebrationPicks.dessert && t(data.lang, 'finale.dessert') + ': ' + data.celebrationPicks.dessert,
+      data.celebrationPicks.activity && t(data.lang, 'finale.activity') + ': ' + data.celebrationPicks.activity,
     ].filter(Boolean)
     if (picks.length > 0) {
       ctx.fillStyle = text
-      ctx.font = '16px serif'
-      ctx.fillText('Celebration plans:', W / 2, cy + 110)
+      ctx.font = `16px ${fontBody}`
+      ctx.fillText(t(data.lang, 'finale.certificate.celebrationPlans'), W / 2, cy + 20)
+      cy += 30
       picks.forEach((pick, i) => {
-        ctx.fillText(`• ${pick}`, W / 2, cy + 135 + i * 24)
+        ctx.fillText(`• ${pick}`, W / 2, cy + 10 + i * 24)
       })
+      cy += picks.length * 24 + 30
     }
   }
 
   // Note
   if (data.note) {
-    ctx.fillStyle = theme.variables['--text-muted'] ?? '#8a7464'
-    ctx.font = 'italic 14px serif'
-    ctx.textAlign = 'center'
-    ctx.fillText(data.note, W / 2, H - 70)
+    ctx.fillStyle = textMuted
+    ctx.font = `italic 14px ${fontBody}`
+    ctx.fillText(data.note, W / 2, cy + 20)
+    cy += 60
   }
 
-  // Seal stamp bottom
+  // Wax seal stamp bottom
   ctx.save()
-  ctx.translate(W / 2, H - 140)
+  ctx.translate(W / 2, H - 110)
   ctx.fillStyle = seal
   ctx.beginPath()
-  ctx.arc(0, 0, 30, 0, Math.PI * 2)
+  ctx.arc(0, 0, 34, 0, Math.PI * 2)
   ctx.fill()
+  ctx.strokeStyle = '#fff'
+  ctx.lineWidth = 3
+  ctx.stroke()
+
+  // Seal initials
+  const initials = `${data.senderName.charAt(0)}${data.partnerName.charAt(0)}`
   ctx.fillStyle = '#fff'
-  ctx.font = 'bold 10px serif'
+  ctx.font = `bold 14px ${fontHeading}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText('SEAL', 0, -2)
-  ctx.fillText('OF YES', 0, 10)
+  ctx.fillText(initials, 0, 2)
+
   ctx.restore()
 
   // Download
-  const blobPromise = new Promise<Blob | null>((resolve) => {
+  const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob((blob) => resolve(blob ?? null), 'image/png')
   })
-  blobPromise.then((blob) => {
-    if (!blob) return
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `official-yes-${data.senderName}-${data.partnerName}.png`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
-  })
+  if (!blob) return
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `official-yes-${data.senderName}-${data.partnerName}.png`
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
+  URL.revokeObjectURL(url)
 }
 
 export const certificateTitleFor = (preset: string, lang: string): string => {

@@ -6,6 +6,8 @@ import {
   QR_SAFE_MAX_CHARS,
   QR_AMBER_MAX_CHARS,
 } from '../src/lib/shareCodec'
+import { isLightColor, qrColors, qrBudgetForUrl } from '../src/lib/qrExport'
+import type { ThemeId } from '../src/config/schema'
 
 describe('shareCodec', () => {
   const config = {
@@ -100,5 +102,57 @@ describe('shareCodec', () => {
     expect(QR_SAFE_MAX_CHARS).toBe(1200)
     expect(QR_AMBER_MAX_CHARS).toBe(900)
     expect(QR_AMBER_MAX_CHARS).toBeLessThan(QR_SAFE_MAX_CHARS)
+  })
+})
+
+describe('qrExport', () => {
+  it('qrBudgetForUrl: green for short URLs', () => {
+    const result = qrBudgetForUrl('https://example.com/#/p/short')
+    expect(result.budget).toBe('green')
+    expect(result.tooLong).toBe(false)
+  })
+
+  it('qrBudgetForUrl: amber for medium URLs', () => {
+    const longUrl = 'https://example.com/#/p/' + 'x'.repeat(1000)
+    const result = qrBudgetForUrl(longUrl)
+    expect(result.budget).toBe('amber')
+    expect(result.tooLong).toBe(false)
+  })
+
+  it('qrBudgetForUrl: red for long URLs', () => {
+    const veryLongUrl = 'https://example.com/#/p/' + 'x'.repeat(3000)
+    const result = qrBudgetForUrl(veryLongUrl)
+    expect(result.budget).toBe('red')
+    expect(result.tooLong).toBe(true)
+  })
+
+  it('isLightColor: light colors are light', () => {
+    expect(isLightColor('#ffffff')).toBe(true)
+    expect(isLightColor('#f0f0f0')).toBe(true)
+    expect(isLightColor('#e0e0e0')).toBe(true)
+  })
+
+  it('isLightColor: dark colors are not light', () => {
+    expect(isLightColor('#000000')).toBe(false)
+    expect(isLightColor('#0b0711')).toBe(false)
+    expect(isLightColor('#1a1a2e')).toBe(false)
+  })
+
+  it('qrColors: light theme uses dark QR modules', () => {
+    const { dark, light } = qrColors('ivory-blush')
+    expect(dark).toBe('#000000')
+    expect(light).toBe('#f1eadf')
+  })
+
+  it('qrColors: dark theme uses light QR modules', () => {
+    const { dark, light } = qrColors('midnight-velvet')
+    expect(dark).toBe('#ffffff')
+    expect(light).toBe('#161422')
+  })
+
+  it('qrColors: sage theme uses dark QR modules', () => {
+    const { dark, light } = qrColors('sage-cream')
+    expect(dark).toBe('#000000')
+    expect(light).toBe('#e7ece4')
   })
 })

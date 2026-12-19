@@ -12,6 +12,8 @@ import {
   isFlipTriggered,
   getMascotMood,
   flipToYesThreshold,
+  spawnDecoyClone,
+  DECOY_MIN_DIST,
   type PersuasionConfig,
 } from '../src/lib/persuasion'
 
@@ -205,5 +207,81 @@ describe('persuasion state machine', () => {
     expect(getMascotMood(state)).toBe('shocked')
     state = handleNoClick(state, config) // threshold 3 -> flip
     expect(getMascotMood(state)).toBe('ecstatic')
+  })
+
+  it('decoy clones obey collision avoidance vs Yes/No buttons (desktop)', () => {
+    const config = baseConfig('balanced')
+    config.mechanics.baitAndSwitch = false
+    let state = createPersuasionState(config)
+    const yes = state.yesPosition
+    const no = state.noPosition
+    const decoys: Array<{ x: number; y: number }> = []
+    for (let i = 0; i < 12; i++) {
+      state = handleNoClick(state, config)
+      const c = spawnDecoyClone(state, config)
+      decoys.push(c)
+    }
+    // Every decoy must keep a safe distance from both primary buttons.
+    for (const c of decoys) {
+      expect(Math.hypot(c.x - yes.x, c.y - yes.y)).toBeGreaterThanOrEqual(DECOY_MIN_DIST - 1)
+      expect(Math.hypot(c.x - no.x, c.y - no.y)).toBeGreaterThanOrEqual(DECOY_MIN_DIST - 1)
+    }
+    expect(decoys.length).toBeGreaterThan(0)
+  })
+
+  it('decoy clones obey collision avoidance on narrow mobile arena (350x420)', () => {
+    const mobileConfig = baseConfig('balanced')
+    mobileConfig.mechanics.baitAndSwitch = false
+    mobileConfig.mechanics.magneticDodge = false
+    mobileConfig.bounds = { width: 350, height: 420 }
+    const yes = { x: 100, y: 210 }
+    const no = { x: 260, y: 210 }
+    const decoys: Array<{ x: number; y: number }> = []
+    let state = { ...createPersuasionState(mobileConfig), yesPosition: yes, noPosition: no }
+    for (let i = 0; i < 6; i++) {
+      state = handleNoClick(state, mobileConfig)
+      const c = spawnDecoyClone(state, mobileConfig)
+      decoys.push(c)
+    }
+    for (const c of decoys) {
+      expect(Math.hypot(c.x - yes.x, c.y - yes.y)).toBeGreaterThanOrEqual(DECOY_MIN_DIST - 1)
+      expect(Math.hypot(c.x - no.x, c.y - no.y)).toBeGreaterThanOrEqual(DECOY_MIN_DIST - 1)
+    }
+  })
+
+  it('never yields NaN or out-of-bounds positions on tiny container (240x240)', () => {
+    const tinyConfig = baseConfig('chaos')
+    tinyConfig.bounds = { width: 240, height: 240 }
+    let state = createPersuasionState(tinyConfig)
+    for (let i = 0; i < 30; i++) {
+      state = handleNoClick(state, tinyConfig)
+      expect(Number.isFinite(state.noPosition.x)).toBe(true)
+      expect(Number.isFinite(state.noPosition.y)).toBe(true)
+      expect(Number.isFinite(state.yesPosition.x)).toBe(true)
+      expect(Number.isFinite(state.yesPosition.y)).toBe(true)
+      expect(state.noPosition.x).toBeGreaterThanOrEqual(40)
+      expect(state.noPosition.x).toBeLessThanOrEqual(200)
+      expect(state.noPosition.y).toBeGreaterThanOrEqual(40)
+      expect(state.noPosition.y).toBeLessThanOrEqual(200)
+      expect(state.yesPosition.x).toBeGreaterThanOrEqual(40)
+      expect(state.yesPosition.x).toBeLessThanOrEqual(200)
+      expect(state.yesPosition.y).toBeGreaterThanOrEqual(40)
+      expect(state.yesPosition.y).toBeLessThanOrEqual(200)
+    }
+  })
+
+  it('flipToYes triggers cleanly across gentle/balanced/chaos', () => {
+    for (const intensity of ['gentle', 'balanced', 'chaos'] as const) {
+      const config = baseConfig(intensity)
+      const threshold = flipToYesThreshold(intensity)
+      let state = createPersuasionState(config)
+      for (let i = 0; i < threshold - 1; i++) {
+        state = handleNoClick(state, config)
+      }
+      expect(isFlipTriggered(state)).toBe(false)
+      state = handleNoClick(state, config)
+      expect(isFlipTriggered(state)).toBe(true)
+      expect(state.flipTriggered).toBe(true)
+    }
   })
 })

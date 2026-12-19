@@ -168,7 +168,7 @@ export const LandingChooser = ({
             onClick={onCreate}
             className="btn-editorial btn-editorial-outline px-8 py-3.5 text-[clamp(1rem,0.9rem+0.4vw,1.125rem)]"
           >
-            <ArrowRight size={18} className="mr-2" />
+            <ArrowRight size={18} className="me-2" />
             {t(lang, 'app.create')}
           </button>
         </div>
