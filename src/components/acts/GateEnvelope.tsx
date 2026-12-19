@@ -135,7 +135,7 @@ export const GateEnvelope = ({
 
         {/* Vellum letter peeking from the top of the pocket */}
         <div
-          className="absolute top-[8%] left-[12%] right-[12%] h-[34%] bg-white/6 rounded-xl border border-white/10 shadow-inner flex items-center justify-center overflow-hidden"
+          className="absolute top-[8%] start-[12%] end-[12%] h-[34%] bg-white/6 rounded-xl border border-white/10 shadow-inner flex items-center justify-center overflow-hidden"
         >
           <div className="text-text/30 text-6xl font-display italic select-none">
             {initials.replace('&', '&amp;')}
@@ -147,7 +147,7 @@ export const GateEnvelope = ({
           initial={{ rotateX: 0 }}
           animate={stage === 'unsealing' ? 'open' : 'closed'}
           variants={flapVariants}
-          className="absolute top-0 left-0 w-full h-[48%] bg-bg-surface/60 border-t border-white/8"
+          className="absolute top-0 start-0 w-full h-[48%] bg-bg-surface/60 border-t border-white/8"
           style={{
             transformOrigin: 'top center',
             clipPath: 'polygon(0 0, 100% 0, 50% 60%, 0 0)',
@@ -157,15 +157,15 @@ export const GateEnvelope = ({
 
         {/* Left flap */}
         <div
-          className="absolute top-[48%] left-0 h-[26%] w-[18%] bg-bg-surface/55 border-l border-white/6"
+          className="absolute top-[48%] start-0 h-[26%] w-[18%] bg-bg-surface/55 border-s border-white/6"
         />
         {/* Right flap */}
         <div
-          className="absolute top-[48%] right-0 h-[26%] w-[18%] bg-bg-surface/55 border-r border-white/6"
+          className="absolute top-[48%] end-0 h-[26%] w-[18%] bg-bg-surface/55 border-e border-white/6"
         />
         {/* Bottom flap */}
         <div
-          className="absolute bottom-0 left-0 w-full h-[22%] bg-bg-surface/60 border-b border-white/6"
+          className="absolute bottom-0 start-0 w-full h-[22%] bg-bg-surface/60 border-b border-white/6"
         />
 
         {/* Wax seal — clickable centerpiece */}
@@ -193,7 +193,7 @@ export const GateEnvelope = ({
                 duration: WAX_CRACK_DURATION / 1000,
                 ease: 'easeOut',
               }}
-              className="absolute inset-0 rounded-full bg-rose/30 border-4 border-rose/60"
+              className="absolute inset-0 rounded-full bg-rose/30 border-4 border-eose/60"
             />
           )}
           <div
@@ -215,7 +215,7 @@ export const GateEnvelope = ({
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            className="absolute bottom-[14%] left-[8%] right-[8%] flex flex-col items-center gap-2 pointer-events-none"
+            className="absolute bottom-[14%] start-[8%] end-[8%] flex flex-col items-center gap-2 pointer-events-none"
           >
             <div className="pointer-events-auto flex flex-col items-center gap-2 w-full max-w-sm">
               <label className="text-text-sm text-text">

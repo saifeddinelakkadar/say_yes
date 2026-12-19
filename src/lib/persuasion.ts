@@ -62,6 +62,8 @@ const DODGE_DISTANCE = 120
 const FLIP_THRESHOLDS: Record<Intensity, number> = { gentle: 5, balanced: 3, chaos: 2 }
 const MAX_DECOY_CLONES = 6
 const MOBILE_MAX_DECOY_CLONES = 2
+// Minimum center-to-center distance so decoys never overlap the primary buttons or each other.
+const DECOY_MIN_DIST = 78
 
 const PLEA_BY_ATTEMPT: Record<number, string> = {
   1: "Please? I'm asking nicely.",
@@ -90,6 +92,48 @@ const clampPoint = (p: Point, bounds: { width: number; height: number }): Point 
 
 const dist = (a: Point, b: Point): number =>
   Math.hypot(a.x - b.x, a.y - b.y)
+
+/** Spawn a decoy clone at a random safe point that avoids the Yes/No buttons
+ *  and every existing decoy by at least DECOY_MIN_DIST px. Retries up to 40
+ *  times; falls back to a point pushed away from Yes if crowded.
+ */
+const spawnDecoyClone = (
+  state: PersuasionState,
+  config: PersuasionConfig,
+): DecoyClone => {
+  const { width, height } = config.bounds
+  const tryPoint = (p: Point): boolean => {
+    if (dist(p, state.yesPosition) < DECOY_MIN_DIST) return false
+    if (dist(p, state.noPosition) < DECOY_MIN_DIST) return false
+    for (const c of state.decoyClones) {
+      if (dist(p, c) < DECOY_MIN_DIST) return false
+    }
+    return true
+  }
+  let attempt = 0
+  let p: Point
+  do {
+    p = {
+      x: MARGIN + Math.random() * Math.max(1, width - 2 * MARGIN),
+      y: MARGIN + Math.random() * Math.max(1, height - 2 * MARGIN),
+    }
+    attempt++
+  } while (!tryPoint(p) && attempt < 40)
+  if (!tryPoint(p)) {
+    const dx = state.noPosition.x - state.yesPosition.x
+    const dy = state.noPosition.y - state.yesPosition.y
+    const mag = Math.hypot(dx, dy) || 1
+    p = {
+      x: clamp(state.yesPosition.x + (dx / mag) * DECOY_MIN_DIST, MARGIN, width - MARGIN),
+      y: clamp(state.yesPosition.y + (dy / mag) * DECOY_MIN_DIST, MARGIN, height - MARGIN),
+    }
+  }
+  return {
+    id: `decoy-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    x: p.x,
+    y: p.y,
+  }
+}
 
 const mascotMoodForAttempt = (attempt: number): MascotMood => {
   if (attempt === 0) return 'hopeful'
@@ -189,11 +233,7 @@ export const handleNoClick = (state: PersuasionState, config: PersuasionConfig):
   // 4. decoyClones — spawn extra mini Yes buttons around the arena
   if (config.mechanics.decoyClones && attempt % 2 === 0) {
     const cap = maxDecoyClones(config.bounds.width < 640)
-    const newClone: DecoyClone = {
-    id: `decoy-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    x: MARGIN + Math.random() * Math.max(1, config.bounds.width - 2 * MARGIN),
-    y: MARGIN + Math.random() * Math.max(1, config.bounds.height - 2 * MARGIN),
-  }
+    const newClone = spawnDecoyClone(state, config)
     decoyClones = [...state.decoyClones, newClone].slice(-cap)
     stage = 'cloning'
   }

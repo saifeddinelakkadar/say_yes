@@ -39,6 +39,15 @@ export type TranslationKey =
   | 'captcha.continue'
   | 'captcha.cheeky'
   | 'captcha.unlocked'
+  | 'captcha.tile0'
+  | 'captcha.tile1'
+  | 'captcha.tile2'
+  | 'captcha.tile3'
+  | 'captcha.tile4'
+  | 'captcha.tile5'
+  | 'captcha.tile6'
+  | 'captcha.tile7'
+  | 'captcha.tile8'
   | 'arena.title'
   | 'arena.yes'
   | 'arena.no'
@@ -157,6 +166,15 @@ export const en: Translations = {
   'captcha.continue': 'Continue',
   'captcha.cheeky': 'Not yet — hearts only.',
   'captcha.unlocked': 'Heart verified. Welcome in.',
+  'captcha.tile0': 'Morning Coffee',
+  'captcha.tile1': 'Late-Night Talks',
+  'captcha.tile2': 'Your Laugh',
+  'captcha.tile3': 'Shared Playlists',
+  'captcha.tile4': 'Rainy Walks',
+  'captcha.tile5': 'Inside Jokes',
+  'captcha.tile6': 'Cozy Movies',
+  'captcha.tile7': 'Warm Hugs',
+  'captcha.tile8': 'Every Tomorrow',
   'arena.title': 'The Big Question',
   'arena.yes': 'YES',
   'arena.no': 'No',
@@ -274,6 +292,15 @@ export const fr: Translations = {
   'captcha.continue': 'Continuer',
   'captcha.cheeky': 'Pas encore — que des cœurs.',
   'captcha.unlocked': 'Cœur vérifié. Bienvenue.',
+  'captcha.tile0': 'Café du Matin',
+  'captcha.tile1': 'Conversations Nocturnes',
+  'captcha.tile2': 'Votre Rire',
+  'captcha.tile3': 'Listes Partagées',
+  'captcha.tile4': 'Promenades Sous la Pluie',
+  'captcha.tile5': 'Blagues Privées',
+  'captcha.tile6': 'Films Douillets',
+  'captcha.tile7': 'Câlins Chaleureux',
+  'captcha.tile8': 'Chaque Demain',
   'arena.title': 'La Grande Question',
   'arena.yes': 'OUI',
   'arena.no': 'Non',
@@ -391,6 +418,15 @@ export const ar: Translations = {
   'captcha.continue': 'متابعة',
   'captcha.cheeky': 'ليس بعد — قلوب فقط.',
   'captcha.unlocked': 'تم التحقق من القلب. أهلاً بك.',
+  'captcha.tile0': 'قهوة الصباح',
+  'captcha.tile1': 'محادثات الليل المتأخر',
+  'captcha.tile2': 'ضحكك',
+  'captcha.tile3': 'قوائم التشغيل المشتركة',
+  'captcha.tile4': 'نزهات المطر',
+  'captcha.tile5': 'النكات الداخلية',
+  'captcha.tile6': 'الأفلام المريحة',
+  'captcha.tile7': 'الأحضان الدافئة',
+  'captcha.tile8': 'كل غد',
   'arena.title': 'السؤال الكبير',
   'arena.yes': 'نعم',
   'arena.no': 'لا',
