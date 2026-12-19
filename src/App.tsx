@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Home, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { loadConfig, errorCardFromResult } from './lib/configLoader'
 import { defaultConfig } from './config/defaultConfig'
 import type { LangId, ProposalConfig, ThemeId } from './config/schema'
@@ -15,6 +15,7 @@ import { HeartCaptcha } from './components/acts/HeartCaptcha'
 import { ProposalArena } from './components/acts/ProposalArena'
 import { FinaleCelebration } from './components/acts/FinaleCelebration'
 import { CreatorStudio } from './components/creator/CreatorStudio'
+import { DemoActNav } from './components/DemoActNav'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useProposalState, proposalIdFromConfig } from './hooks/useProposalState'
 
@@ -284,18 +285,6 @@ const ProposalView = ({
 
   return (
     <div className="flex-1 min-h-0 flex flex-col relative overflow-hidden">
-      {!isReceiver && (
-        <button
-          onClick={() => {
-            /* go home */
-          }}
-          className="absolute top-4 start-4 z-20 p-2 rounded-full bg-white/5 text-text hover:bg-white/10 transition border border-white/10 backdrop-blur"
-          title="Home"
-        >
-          <Home size={18} />
-        </button>
-      )}
-
       <AnimatePresence mode="wait">
         <motion.div
           key={actIndex}
@@ -309,7 +298,17 @@ const ProposalView = ({
         </motion.div>
       </AnimatePresence>
 
-      <div className="absolute bottom-4 left-4 right-4 flex justify-between px-6 pointer-events-none">
+      {!isReceiver && (
+        <DemoActNav
+          currentAct={actIndex}
+          totalActs={ACT_KEYS.length}
+          onJump={(i) => setActIndex(i)}
+          onReplay={onReplay}
+          isKeepsake={showKeepsake}
+        />
+      )}
+
+      <div className="absolute bottom-4 start-4 end-4 flex justify-between px-6 pointer-events-none">
         {ACT_KEYS.map((act, i) => (
           <div key={act} className="flex flex-col items-center gap-1">
             <div

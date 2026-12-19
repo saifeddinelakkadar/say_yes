@@ -212,14 +212,14 @@ export const FinaleCelebration = ({
               {t(config.lang, 'finale.keepsake')}
             </h2>
             <p className="text-text-muted text-lg mb-8">
-              You said YES to {config.senderName}. 💍
+                {t(config.lang, 'finale.accepted')} {config.senderName}. 💍
             </p>
 
             {/* Love letter */}
             <div className="w-full max-w-md mb-8">
               <button
                 onClick={() => setLetterOpen(!letterOpen)}
-                className="w-full flex items-center justify-between px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-left hover:bg-white/10 transition"
+                className="w-full flex items-center justify-between px-6 py-4 rounded-xl bg-white/5 border border-white/10 text-start hover:bg-white/10 transition"
               >
                 <div>
                   <div className="font-medium text-text">{t(config.lang, 'finale.letter')}</div>

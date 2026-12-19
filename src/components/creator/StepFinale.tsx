@@ -137,7 +137,7 @@ export const StepFinale = ({ config, update, lang }: StepFinaleProps)=> {
       </div>
 
       <div className="p-4 rounded-xl bg-rose/10 border border-rose/20">
-        <ShieldCheck size={16} className="mr-2 text-rose" />
+        <ShieldCheck size={16} className="me-2 text-rose" />
         <span className="text-xs text-rose/80">
           The phone number is embedded in the shareable URL hash — nothing is stored on a server.
         </span>

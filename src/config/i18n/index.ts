@@ -60,6 +60,7 @@ export type TranslationKey =
   | 'finale.shareSms'
   | 'finale.copyAnswer'
   | 'finale.keepsake'
+  | 'finale.accepted'
   | 'finale.replay'
   | 'creator.title'
   | 'creator.step1'
@@ -119,7 +120,7 @@ export type Translations = Record<TranslationKey, string>
 
 export const en: Translations = {
   'app.name': 'Say Yes Studio',
-  'app.subtitle': 'Design a heartfelt proposal. Share it in a link. No servers. No signups.',
+  'app.subtitle': 'A love story written in light. Design your moment, share it as one link — no servers, no signups.',
   'app.demo': 'View Live Demo',
   'app.create': 'Create Yours',
   'app.privacy': '100% client-side · No signups · No servers',
@@ -177,6 +178,7 @@ export const en: Translations = {
   'finale.shareSms': 'Share via SMS',
   'finale.copyAnswer': 'Copy My Answer',
   'finale.keepsake': 'Saved Keepsake',
+  'finale.accepted': 'You said YES to',
   'finale.replay': 'Replay the Journey',
   'creator.title': 'Creator Studio',
   'creator.step1': 'Basics',
@@ -235,9 +237,9 @@ export const en: Translations = {
 
 export const fr: Translations = {
   'app.name': 'Say Yes Studio',
-  'app.subtitle': 'Concevez une demande touchante. Partagez-la par lien. Aucun serveur. Aucune inscription.',
+  'app.subtitle': 'Une histoire d\'amour écrite à la lumière. Concevez votre moment, partagez-le en un seul lien — sans serveurs, sans inscriptions.',
   'app.demo': 'Voir la démo en direct',
-  'app.create': 'Créez la vôtre',
+  'app.create': 'Créez le vôtre',
   'app.privacy': '100% côté client · Pas d\'inscription · Pas de serveur',
   'app.theme': 'Thème',
   'app.language': 'Langue',
@@ -293,6 +295,7 @@ export const fr: Translations = {
   'finale.shareSms': 'Partager par SMS',
   'finale.copyAnswer': 'Copier ma réponse',
   'finale.keepsake': 'Souvenir Sauvegardé',
+  'finale.accepted': 'Vous avez dit OUI à',
   'finale.replay': 'Rejouer le Parcours',
   'creator.title': 'Studio Créateur',
   'creator.step1': 'Bases',
@@ -351,7 +354,7 @@ export const fr: Translations = {
 
 export const ar: Translations = {
   'app.name': 'استوديو قل نعم',
-  'app.subtitle': 'صمم عرض زواج مؤثر. شاركة برابط. لا خوادم. لا تسجيل.',
+  'app.subtitle': 'قصة حب مكتوبة بالنور. صمِّم لحظة، وشاركها كرابط واحد — بدون خوادم، بدون تسجيل.',
   'app.demo': 'عرض تجريبي مباشر',
   'app.create': 'أنشئ عرضك الخاص',
   'app.privacy': 'من جانب العميل فقط · لا تسجيل · لا خوادم',
@@ -409,6 +412,7 @@ export const ar: Translations = {
   'finale.shareSms': 'مشاركة عبر رسالة نصية',
   'finale.copyAnswer': 'نسخ إجابتي',
   'finale.keepsake': 'الذكرى المحفوظة',
+  'finale.accepted': 'لقد قلت نعم لـ',
   'finale.replay': 'إعادة الرحلة',
   'creator.title': 'استوديو المنشئ',
   'creator.step1': 'الأساسيات',

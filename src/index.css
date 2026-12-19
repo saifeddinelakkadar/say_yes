@@ -1,29 +1,101 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+/* Fonts are loaded via <link> in index.html (non-blocking, preconnected). */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* midnight-velvet (default) */
-  --bg: #0b0a10;
-  --bg-surface: #161422;
-  --bg-elevated: #1e1b30;
-  --text: #f3e9d2;
-  --text-muted: #b8b2c4;
-  --accent: #d4af37;
-  --accent-hover: #e8c85c;
-  --rose: #e8a0b8;
-  --rose-dark: #c97a9a;
-  --ivory: #faf6f0;
-  --seal: #b5833d;
-  --font-heading: 'Amiri', 'Playfair Display', serif;
-  --font-body: 'Cairo', ui-sans-serif, system-ui, sans-serif;
-  --ambient: 'champagne-gold stars';
+  /* ---------- Modular typography scale (clamp-based) ---------- */
+  --font-xs: clamp(0.75rem, 0.7rem + 0.15vw, 0.875rem);
+  --font-sm: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
+  --font-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --font-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --font-xl: clamp(1.5rem, 1.3rem + 0.5vw, 1.875rem);
+  --font-2xl: clamp(2rem, 1.7rem + 0.8vw, 2.5rem);
+  --font-3xl: clamp(2.75rem, 2.2rem + 1.2vw, 3.75rem);
+  --font-4xl: clamp(3.5rem, 2.8rem + 1.8vw, 4.75rem);
 
-  --radius: 16px;
-  --shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.5);
-  --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* ---------- Tokens (midnight-velvet default) ---------- */
+  --bg: #0b0711;
+  --bg-surface: rgba(248, 242, 232, 0.045);
+  --bg-elevated: rgba(248, 242, 232, 0.07);
+  --text: #f8f2e8;
+  --text-muted: #b9a8bc;
+  --accent: #e7c384;
+  --accent-hover: #f3d9a8;
+  --rose: #d98ea0;
+  --rose-dark: #b96e80;
+  --ivory: #f8f2e8;
+  --seal: #c9a66b;
+
+  --font-heading: 'Cormorant Garamond', 'Amiri', 'Playfair Display', serif;
+  --font-body: 'DM Sans', 'Cairo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Amiri', serif;
+
+  --radius: 14px;
+  --radius-full: 9999px;
+  --shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(231, 195, 132, 0.12);
+  --shadow-sm: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --transition: 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Subtle fixed full-screen grain overlay (tactile, printed feel). */
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* ---------- Theme: midnight-velvet (Candlelit Luxury Cinema) ---------- */
+[data-theme='midnight-velvet'] {
+  --bg: #0b0711;
+  --bg-surface: rgba(248, 242, 232, 0.045);
+  --bg-elevated: rgba(248, 242, 232, 0.07);
+  --text: #f8f2e8;
+  --text-muted: #b9a8bc;
+  --accent: #e7c384;
+  --accent-hover: #f3d9a8;
+  --rose: #d98ea0;
+  --rose-dark: #b96e80;
+  --ivory: #f8f2e8;
+  --seal: #c9a66b;
+  --font-heading: 'Cormorant Garamond', 'Amiri', 'Playfair Display', serif;
+  --font-body: 'DM Sans', 'Cairo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Amiri', serif;
+}
+
+/* ---------- Theme: ivory-blush (Timeless Letterpress Stationery) ---------- */
+[data-theme='ivory-blush'] {
+  --bg: #faf4ec;
+  --bg-surface: #f1e6d8;
+  --bg-elevated: #e8dcc4;
+  --text: #2b1e1b;
+  --text-muted: #6d5650;
+  --accent: #c9a66b;
+  --accent-hover: #d9bd8f;
+  --rose: #b55d69;
+  --rose-dark: #9a4a55;
+  --ivory: #faf4ec;
+  --seal: #b5833d;
+  --font-heading: 'Newsreader', 'Amiri', 'Playfair Display', serif;
+  --font-body: 'DM Sans', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Newsreader', 'Amiri', serif;
+}
+
+/* ---------- Theme: sage-cream (Sunlit Botanical Garden Invitation) ---------- */
+[data-theme='sage-cream'] {
+  --bg: #f4f6f0;
+  --bg-surface: #e6ede2;
+  --bg-elevated: #d9e2d5;
+  --text: #1a2b22;
+  --text-muted: #4f6658;
+  --accent: #be954f;
+  --accent-hover: #cda86f;
+  --rose: #5f8264;
+  --rose-dark: #4c6a50;
+  --ivory: #f4f6f0;
+  --seal: #be954f;
+  --font-heading: 'Fraunces', 'Amiri', 'Playfair Display', serif;
+  --font-body: 'Plus Jakarta Sans', 'Tajawal', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Amiri', serif;
 }
 
 html, body, #root {
@@ -35,68 +107,111 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
+  font-size: var(--font-base);
+  line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  background-image: var(--grain);
+  background-attachment: fixed;
 }
 
-/* Logical property helpers for RTL */
-.block-start { margin-block-start: var(--tw-space-y-reverse, 0) !important; }
-.block-end { margin-block-end: var(--tw-space-y-reverse, 0) !important; }
-
-/* Theme classes applied to :root */
-[data-theme='midnight-velvet'] {
-  --bg: #0b0a10;
-  --bg-surface: #161422;
-  --bg-elevated: #1e1b30;
-  --text: #f3e9d2;
-  --text-muted: #b8b2c4;
-  --accent: #d4af37;
-  --accent-hover: #e8c85c;
-  --rose: #e8a0b8;
-  --rose-dark: #c97a9a;
-  --ivory: #faf6f0;
-  --seal: #b5833d;
-  --font-heading: 'Amiri', 'Playfair Display', serif;
-  --font-body: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+/* Never use cramped/tight letter-spacing under Arabic RTL. */
+[dir="rtl"] {
+  text-align: start;
+  letter-spacing: normal !important;
 }
 
-[data-theme='ivory-blush'] {
-  --bg: #fbf7f4;
-  --bg-surface: #f1eadf;
-  --bg-elevated: #e8ddcc;
-  --text: #4a3728;
-  --text-muted: #8a7464;
-  --accent: #c97a9a;
-  --accent-hover: #d4a0b8;
-  --rose: #e8a0b8;
-  --rose-dark: #c97a9a;
-  --ivory: #fffbf7;
-  --seal: #b5833d;
-  --font-heading: 'Amiri', 'Playfair Display', serif;
-  --font-body: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+/* Editorial italic flourish for serif headings. */
+.font-editorial-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
 }
 
-[data-theme='sage-cream'] {
-  --bg: #f2f6f0;
-  --bg-surface: #e7ece4;
-  --bg-elevated: #dce3d9;
-  --text: #3d4a3f;
-  --text-muted: #7a8a7c;
-  --accent: #b5833d;
-  --accent-hover: #c99a5c;
-  --rose: #a8b58f;
-  --rose-dark: #8c9a73;
-  --ivory: #f7faf4;
-  --seal: #a07c3a;
-  --font-heading: 'Amiri', 'Playfair Display', serif;
-  --font-body: 'Cairo', ui-sans-serif, system-ui, sans-serif;
+/* ---------- Hairline ornamental divider ---------- */
+.hairline {
+  position: relative;
+  overflow: hidden;
+  height: 1px;
+  margin: 1.5rem 0;
+  background: transparent;
+}
+.hairline::before {
+  content: "";
+  position: absolute;
+  inset: 0 10%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--accent),
+    transparent
+  );
+  opacity: 0.45;
 }
 
-/* Reduced motion */
+/* ---------- Foil / hairline button system (replaces SaaS pills) ---------- */
+.btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  text-decoration: none;
+}
+.btn-editorial:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25),
+    0 0 0 6px var(--accent);
+  border-radius: var(--radius-full);
+}
+.btn-editorial-primary {
+  background: var(--accent);
+  color: #0b0711;
+  border-color: var(--accent);
+}
+.btn-editorial-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.btn-editorial-outline {
+  border: 1px solid var(--text-muted);
+  color: var(--text);
+}
+.btn-editorial-outline:hover {
+  border-color: var(--accent);
+  background: rgba(231, 195, 132, 0.08);
+}
+
+/* ---------- Theme card surfaces ---------- */
+.card-surface {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Reduced motion — targeted overrides (calms heavy parallax/shake/3D flips,
+   while preserving clean fades and feedback cues). JS hook `useReducedMotion`
+   handles the heavy JS-driven parallax/shake/3D logic. */
 @media (prefers-reduced-motion: reduce) {
+  .animate-shake,
+  .animate-float,
+  .animate-parallax {
+    animation: none !important;
+  }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -123,13 +238,6 @@ body {
   box-shadow: var(--shadow);
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent), var(--rose));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 .placeholder-img {
   background: linear-gradient(135deg, var(--bg-elevated), var(--bg-surface));
   border: 2px dashed var(--text-muted);
@@ -150,4 +258,17 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+/* Focus-visible ring for keyboard users — logical, theme-aware. */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25),
+    0 0 0 6px var(--accent);
+  border-radius: 8px;
+}
+
+/* Logical text alignment reset — never use text-left/right in components. */
+[dir="rtl"] {
+  text-align: start;
 }

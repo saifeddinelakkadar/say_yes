@@ -25,34 +25,36 @@ export const MemoryTimeline = ({ config, onComplete }: MemoryTimelineProps)=> {
   const [activeTab, setActiveTab] = useState<'timeline' | 'reasons'>('timeline')
   const [reasonIndex, setReasonIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
+  const [duration, setDuration] = useState<{ y: number; d: number; h: number; m: number; s: number }>({
+    y: 0, d: 0, h: 0, m: 0, s: 0,
+  })
 
   const startDate = config.relationshipStartDate ? new Date(config.relationshipStartDate) : null
 
-  // Count-up timer
+  const computeDuration = (): { y: number; d: number; h: number; m: number; s: number } => {
+    if (!startDate || Number.isNaN(startDate.getTime())) return { y: 0, d: 0, h: 0, m: 0, s: 0 }
+    const now = new Date()
+    let diff = now.getTime() - startDate.getTime()
+    if (diff < 0) diff = 0
+    const s = Math.floor((diff / 1000) % 60)
+    const m = Math.floor((diff / (1000 * 60)) % 60)
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24)
+    const d = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30)
+    const y = Math.floor(diff / (1000 * 60 * 60 * 24 * 365))
+    return { y, d, h, m, s }
+  }
+
+  // Real ticking count-up timer — updates once per second, cleaned up on unmount.
   useEffect(() => {
     if (!startDate) return
-    const id = setInterval(() => {}, 1000)
+    setDuration(computeDuration())
+    const id = setInterval(() => setDuration(computeDuration()), 1000)
     return () => clearInterval(id)
   }, [startDate])
 
   if (!config.enableTimeline) {
     onComplete()
     return null
-  }
-
-  const computeDuration = (): { y: number; d: number; h: number; m: number; s: number } => {
-    if (!startDate) return { y: 0, d: 0, h: 0, m: 0, s: 0 }
-    const now = new Date()
-    let diff = now.getTime() - startDate.getTime()
-    const s = Math.floor((diff / 1000) % 60)
-    diff -= s * 1000
-    const m = Math.floor((diff / (1000 * 60)) % 60)
-    diff -= m * 1000 * 60
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24)
-    diff -= h * 1000 * 60 * 60
-    const d = Math.floor((diff / (1000 * 60 * 60 * 24)) % 30)
-    const y = Math.floor(diff / (1000 * 60 * 60 * 24 * 365))
-    return { y, d, h, m, s }
   }
 
   const wording = getPresetWording(config.preset as PresetId, config.lang)
@@ -71,8 +73,6 @@ export const MemoryTimeline = ({ config, onComplete }: MemoryTimelineProps)=> {
     setReasonIndex((i) => (i + 1 + Math.floor(Math.random() * (config.reasonCards.length - 1))) % config.reasonCards.length)
     setFlipped(false)
   }
-
-  const duration = computeDuration()
 
   if (!config.enableTimeline) return null
 
@@ -167,7 +167,7 @@ export const MemoryTimeline = ({ config, onComplete }: MemoryTimelineProps)=> {
                       </div>
                     )}
                   </div>
-                  <span className="absolute -top-3 -left-3 bg-accent text-text px-3 py-1 rounded-lg text-xs font-bold shadow-lg">
+                  <span className="absolute -top-3 -start-3 bg-accent text-text ps-3 pe-3 pt-1 pb-1 rounded-lg text-xs font-bold shadow-lg">
                     {card.date}
                   </span>
                 </div>

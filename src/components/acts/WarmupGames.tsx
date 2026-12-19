@@ -174,7 +174,7 @@ export const WarmupGames = ({ config, onComplete }: WarmupGamesProps) => {
                   <button
                     key={opt}
                     onClick={() => handleAnswer(i)}
-                    className={`w-full py-3 rounded-xl border text-left transition ${
+                    className={`w-full py-3 rounded-xl border text-start flex items-center justify-between transition ${
                       selected === null
                         ? 'bg-white/5 border-white/10 text-text hover:bg-white/10'
                         : i === selected
@@ -184,7 +184,7 @@ export const WarmupGames = ({ config, onComplete }: WarmupGamesProps) => {
                   >
                     {opt}
                     {selected === i && (
-                      <span className="float-right">
+                      <span>
                         {i === question.correctIndex ? <CheckCircle size={16} /> : <Mail size={16} />}
                       </span>
                     )}

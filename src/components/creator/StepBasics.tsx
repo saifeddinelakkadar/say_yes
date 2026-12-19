@@ -162,7 +162,7 @@ export const StepBasics = ({
         <label htmlFor="badge" className="text-sm text-text cursor-pointer">
           {t(lang, 'creator.badge')}
         </label>
-        <span className="ml-auto text-xs text-text-muted">
+        <span className="ms-auto text-xs text-text-muted">
           <ShieldCheck size={14} /> Playful only
         </span>
       </div>

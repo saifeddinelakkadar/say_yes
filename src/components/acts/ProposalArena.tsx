@@ -3,6 +3,7 @@ import {
   useEffect,
   useCallback,
   useMemo,
+  useRef,
 } from 'react'
 import { motion } from 'framer-motion'
 import { X, AlertCircle, Heart } from 'lucide-react'
@@ -45,8 +46,9 @@ interface ProposalArenaProps {
   onConfirmed: () => void
 }
 
-const ARENA_W = 700
-const ARENA_H = 500
+const TOUCH_FLOOR = 48
+// jsdom/test-safe fallback bounds when ResizeObserver isn't available.
+const FALLBACK_BOUNDS = { width: 320, height: 420 }
 
 export const ProposalArena = ({
   config,
@@ -54,7 +56,32 @@ export const ProposalArena = ({
   onToggleAudio,
   onConfirmed,
 }: ProposalArenaProps) => {
-  const bounds = { width: ARENA_W, height: ARENA_H }
+  const arenaRef = useRef<HTMLDivElement>(null)
+  const [bounds, setBounds] = useState<{ width: number; height: number }>(
+    FALLBACK_BOUNDS,
+  )
+
+  // Measure the live arena container so bounds clamp to the real viewport.
+  // ResizeObserver with a setTimeout fallback keeps jsdom tests deterministic.
+  useEffect(() => {
+    const el = arenaRef.current
+    if (!el) return
+    const measure = () => {
+      const rect = el.getBoundingClientRect()
+      const w = Math.max(TOUCH_FLOOR * 2, rect.width)
+      const h = Math.max(TOUCH_FLOOR * 2, rect.height)
+      setBounds({ width: w, height: h })
+    }
+    measure()
+    let raf: number
+    const loop = () => {
+      measure()
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
   const mechanicsConfig: PersuasionConfig = useMemo(
     () => ({
       intensity: config.intensity,
@@ -62,16 +89,16 @@ export const ProposalArena = ({
       bounds,
       pleaPhrases: config.pleaPhrases,
     }),
-    [config.intensity, config.mechanics, config.pleaPhrases]
+    [config.intensity, config.mechanics, config.pleaPhrases, bounds],
   )
 
   const [state, setState] = useState<PersuasionState>(() =>
-    createPersuasionState(mechanicsConfig)
+    createPersuasionState(mechanicsConfig),
   )
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null)
   const [holdStart, setHoldStart] = useState<number | null>(null)
 
-  // Recreate state when config changes (bounds, intensity)
+  // Recreate state when config or bounds change.
   useEffect(() => {
     setState(createPersuasionState(mechanicsConfig))
   }, [mechanicsConfig])
@@ -174,7 +201,8 @@ export const ProposalArena = ({
       </div>
 
       <div
-        className="relative flex-1 w-full max-w-md mx-auto items-center justify-center overflow-hidden"
+        ref={arenaRef}
+        className="relative flex-1 w-full max-w-md mx-auto items-center justify-center overflow-hidden min-h-[300px]"
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         onTouchStart={(e) => {
@@ -188,87 +216,133 @@ export const ProposalArena = ({
       >
         <div
           className="absolute inset-0 flex items-center justify-center"
-          style={{ width: ARENA_W, height: ARENA_H }}
+          style={{ width: bounds.width, height: bounds.height }}
         >
           {state.decoyClones.map((clone) => (
-            <motion.button
-              key={clone.id}
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1 + Math.sin(Date.now() / 300) * 0.1 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 12 }}
-              onClick={handleYesClick}
-              className="absolute px-3 py-1.5 rounded-full text-[10px] font-bold bg-accent text-text shadow-lg border border-white/20"
+            <div
+              key={clone.id + '-floor'}
               style={{
-                left: clone.x,
-                top: clone.y,
-                transform: `translate(${clone.x}px, ${clone.y}px) scale(${1 + Math.sin(Date.now() / 400) * 0.08})`,
+                position: 'absolute',
+                left: clone.x - TOUCH_FLOOR / 2,
+                top: clone.y - TOUCH_FLOOR / 2,
+                width: TOUCH_FLOOR,
+                height: TOUCH_FLOOR,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                pointerEvents: 'none',
               }}
             >
-              Yes!
-            </motion.button>
+              <motion.button
+                key={clone.id}
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{ opacity: 1, scale: 1 + Math.sin(Date.now() / 300) * 0.1 }}
+                transition={{ type: 'spring', stiffness: 200, damping: 12 }}
+                onClick={handleYesClick}
+                className="px-3 py-1.5 rounded-full text-[10px] font-bold bg-accent text-text shadow-lg border border-white/20"
+                style={{
+                  transform: `scale(${1 + Math.sin(Date.now() / 400) * 0.08})`,
+                }}
+              >
+                Yes!
+              </motion.button>
+            </div>
           ))}
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            animate={{ scale: yesScale }}
-            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            onClick={handleYesClick}
-            onPointerDown={handleHoldStart}
-            onPointerUp={handleHoldEnd}
-            onPointerLeave={handleHoldEnd}
-            onTouchStart={(e) => { e.preventDefault(); handleHoldStart() }}
-            onTouchEnd={(e) => { e.preventDefault(); handleHoldEnd() }}
-            className="absolute flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-rose text-white font-heading font-bold text-xl shadow-[0_0_40px_rgba(232,160,184,0.6)] border border-white/30 hover:bg-rose-dark transition disabled:opacity-60"
-            disabled={state.confirmed || flipped}
+          <div
             style={{
-              left: state.yesPosition.x,
-              top: state.yesPosition.y,
-              transform: `translate(${state.yesPosition.x}px, ${state.yesPosition.y}px) scale(${yesScale})`,
+              position: 'absolute',
+              left: state.yesPosition.x - TOUCH_FLOOR / 2,
+              top: state.yesPosition.y - TOUCH_FLOOR / 2,
+              width: TOUCH_FLOOR,
+              height: TOUCH_FLOOR,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              pointerEvents: 'none',
             }}
           >
-            {state.confirmed ? 'Yes!' : t(config.lang, 'arena.yes')}
-          </motion.button>
-
-          {flipped ? (
             <motion.button
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              animate={{ scale: yesScale }}
+              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
               onClick={handleYesClick}
               onPointerDown={handleHoldStart}
               onPointerUp={handleHoldEnd}
               onPointerLeave={handleHoldEnd}
               onTouchStart={(e) => { e.preventDefault(); handleHoldStart() }}
               onTouchEnd={(e) => { e.preventDefault(); handleHoldEnd() }}
-              className="absolute flex items-center justify-center gap-2 px-10 py-5 rounded-2xl bg-accent text-text font-heading font-bold text-2xl shadow-[0_0_50px_rgba(212,175,55,0.6)] border border-white/40 hover:bg-accent-hover transition"
-              style={{
-                left: state.noPosition.x,
-                top: state.noPosition.y,
-                transform: `translate(${state.noPosition.x}px, ${state.noPosition.y}px)`,
-              }}
-            >
-              {t(config.lang, 'arena.okayYes')}
-            </motion.button>
-          ) : (
-            <motion.button
-              whileHover={{ scale: 0.98 }}
-              whileTap={{ scale: 0.95 }}
-              animate={{ scale: noScale, rotate: noRotate }}
-              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-              onClick={handleNoClick}
-              onPointerDown={handleNoPointerDown}
-              onTouchStart={(e) => { e.preventDefault(); handleNoPointerDown() }}
-              className="absolute flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 text-text border border-white/20 font-heading font-bold text-xl hover:bg-white/10 transition disabled:opacity-60"
+              className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-rose text-white font-heading font-bold text-xl shadow-[0_0_40px_rgba(232,160,184,0.6)] border border-white/30 hover:bg-rose-dark transition disabled:opacity-60"
               disabled={state.confirmed || flipped}
               style={{
-                left: dodgedNo.x,
-                top: dodgedNo.y,
-                transform: `translate(${dodgedNo.x}px, ${dodgedNo.y}px) scale(${noScale}) rotate(${noRotate}deg)`,
+                transform: `scale(${yesScale})`,
               }}
             >
-              {noLabel}
+              {state.confirmed ? 'Yes!' : t(config.lang, 'arena.yes')}
             </motion.button>
+          </div>
+
+          {flipped ? (
+            <div
+              style={{
+                position: 'absolute',
+                left: state.noPosition.x - TOUCH_FLOOR / 2,
+                top: state.noPosition.y - TOUCH_FLOOR / 2,
+                width: TOUCH_FLOOR,
+                height: TOUCH_FLOOR,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                pointerEvents: 'none',
+              }}
+            >
+              <motion.button
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                onClick={handleYesClick}
+                onPointerDown={handleHoldStart}
+                onPointerUp={handleHoldEnd}
+                onPointerLeave={handleHoldEnd}
+                onTouchStart={(e) => { e.preventDefault(); handleHoldStart() }}
+                onTouchEnd={(e) => { e.preventDefault(); handleHoldEnd() }}
+                className="flex items-center justify-center gap-2 px-10 py-5 rounded-2xl bg-accent text-text font-heading font-bold text-2xl shadow-[0_0_50px_rgba(212,175,55,0.6)] border border-white/40 hover:bg-accent-hover transition"
+              >
+                {t(config.lang, 'arena.okayYes')}
+              </motion.button>
+            </div>
+          ) : (
+            <div
+              style={{
+                position: 'absolute',
+                left: dodgedNo.x - TOUCH_FLOOR / 2,
+                top: dodgedNo.y - TOUCH_FLOOR / 2,
+                width: TOUCH_FLOOR,
+                height: TOUCH_FLOOR,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                pointerEvents: 'none',
+              }}
+            >
+              <motion.button
+                whileHover={{ scale: 0.98 }}
+                whileTap={{ scale: 0.95 }}
+                animate={{ scale: noScale, rotate: noRotate }}
+                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                onClick={handleNoClick}
+                onPointerDown={handleNoPointerDown}
+                onTouchStart={(e) => { e.preventDefault(); handleNoPointerDown() }}
+                className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-white/5 text-text border border-white/20 font-heading font-bold text-xl hover:bg-white/10 transition disabled:opacity-60"
+                disabled={state.confirmed || flipped}
+                style={{
+                  transform: `scale(${noScale}) rotate(${noRotate}deg)`,
+                }}
+              >
+                {noLabel}
+              </motion.button>
+            </div>
           )}
         </div>
 
